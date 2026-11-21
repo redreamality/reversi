@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is Reversi Solved? Yes, Perfect Play Is a Draw</title>
+<meta name="description" content="Is Reversi solved? Yes: a 2023 computer proof found that perfect play on the 8×8 board ends in a draw. What weakly solved means, who did it, and 4×4 and 6×6.">
+<meta name="target-keyword" content="is reversi solved">
+<link rel="canonical" href="https://redreamality.com/reversi/is-reversi-solved.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1d4a37">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reversi">
+<meta property="og:title" content="Is Reversi Solved? Yes, Perfect Play Is a Draw">
+<meta property="og:description" content="The 2023 proof in plain English: what weakly solved means, how it was done, what is still open, and the smaller 4×4 and 6×6 boards.">
+<meta property="og:url" content="https://redreamality.com/reversi/is-reversi-solved.html">
+<meta property="og:image" content="https://redreamality.com/reversi/img/reversi-midgame.png">
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://redreamality.com/reversi/is-reversi-solved.html#article",
+      "headline": "Is Reversi Solved? Yes, Perfect Play Ends in a Draw",
+      "description": "Whether Reversi is solved: the 2023 weak solution of the 8×8 game (perfect play is a draw), what weakly and strongly solved mean, how the proof was computed, its status, the 4×4 and 6×6 results, and what it means for casual players.",
+      "url": "https://redreamality.com/reversi/is-reversi-solved.html",
+      "mainEntityOfPage": "https://redreamality.com/reversi/is-reversi-solved.html",
+      "image": "https://redreamality.com/reversi/img/reversi-midgame.png",
+      "datePublished": "2026-11-21",
+      "dateModified": "2026-11-21",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "publisher": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "about": {"@id": "https://redreamality.com/reversi/#game"},
+      "citation": [
+        "https://arxiv.org/abs/2310.19387",
+        "https://www.maths.nottingham.ac.uk/plp/pmzjff/Othello/6x6sol.html"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Reversi", "item": "https://redreamality.com/reversi/"},
+        {"@type": "ListItem", "position": 2, "name": "Is Reversi Solved?", "item": "https://redreamality.com/reversi/is-reversi-solved.html"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- faq-jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Reversi solved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reversi is solved for the 8×8 board: perfect play by both sides leads to a draw, and the perfect game the paper shows ends 32 discs each. That is the result of Hiroki Takizawa's paper \"Othello is Solved\" (arXiv:2310.19387), which calls the game Othello but notes it is also called Reversi; it uses the same board, the same flipping rules and the same four-disc diagonal start as our game."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What does \"weakly solved\" mean, and how is it different from strongly solved?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Weakly solved means we know the result of a perfect game from the starting position and have a practical way to reach that result against any defence. It is the middle of three levels that game researchers use, and the paper lays them out the same way."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who solved Reversi, and how?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Hiroki Takizawa of Preferred Networks solved Reversi by splitting the game into about 1.5 billion smaller positions and having a modified version of Edax, an open-source Reversi engine, search every one of them to the end of the game. The paper was first posted on 30 October 2023 and last revised in January 2024; the revision only corrected typos in one figure."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Has the proof been peer reviewed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not as far as the public record shows. The paper is a preprint on arXiv, and when we checked the arXiv record in November 2026 it listed no journal publication. A preprint is a finished paper that its author has made public, but no journal referees have signed off on it."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What about smaller boards, like 4×4 and 6×6?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "On both smaller boards the second player, White, wins with perfect play: 11–3 on 4×4 and 20–16 on 6×6. The 6×6 result is thirty years older than the 8×8 one, and both small boards show that moving first is not automatically an advantage in Reversi."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it matter that Reversi is solved if you just play for fun?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "For a normal game, it changes almost nothing. A draw under perfect play describes two flawless opponents; real games are decided by mistakes, and both humans and ordinary programs make plenty of them. Nobody can memorise a 60-move proof that branches every time the opponent deviates."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does Black have an advantage for moving first?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not with perfect play on 8×8: the proved result is a draw, so going first is worth exactly nothing against a flawless opponent. On the smaller 4×4 and 6×6 boards, moving first is actually a disadvantage, because perfect play leaves White ahead."
+   }
+  }
+ ]
+}
+</script>
+<!-- /faq-jsonld -->
+<!-- analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4WM6C44V4Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4WM6C44V4Z");window.trackEvent=function(n){gtag("event",n,{site:"reversi"})};</script>
+<!-- /analytics -->
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Reversi home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d4a37"/><circle cx="16" cy="16" r="10" fill="#1b1b1a"/><path d="M16 6a10 10 0 0 1 0 20z" fill="#f6f3ea"/></svg>
+      Reversi
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="./">Play Reversi</a>
+      <a href="./rules.html">Rules</a>
+      <a href="./strategy.html">Strategy</a>
+    </nav>
+  </div>
+</header>
+<main class="page article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Reversi</a> <span aria-hidden="true">›</span> Is Reversi Solved?</nav>
+<h1>Is Reversi Solved? Yes, Perfect Play Ends in a Draw</h1>
+<p class="lead">Yes. Reversi on the standard 8×8 board is weakly solved: in October 2023 Hiroki Takizawa, a researcher at Preferred Networks in Tokyo, posted a computer proof that if both players make no mistakes, the game ends in a draw. The proof covers the usual diagonal start, which is the one our board uses.</p>
+<p>So is Reversi solved in every sense? Not quite. The result tells you the outcome of a perfect game from the opening position, and it comes with a program that never loses from there. It does not give the best move in every position you might reach, and the paper is still a preprint rather than a journal article. The sections below explain each of those points, look at the smaller 4×4 and 6×6 boards, and say what any of it means when you sit down to play.</p>
+<p>The sources are listed at the end of the page. The board diagrams were not drawn by hand: each one replays a game record move by move, and every record was checked against the same engine our game runs on.</p>
+
+<section aria-labelledby="q-solved">
+<h2 id="q-solved">Is Reversi solved?</h2>
+<p>Reversi is solved for the 8×8 board: perfect play by both sides leads to a draw, and the perfect game the paper shows ends 32 discs each. That is the result of Hiroki Takizawa's paper "Othello is Solved" (arXiv:2310.19387), which calls the game Othello but notes it is also called Reversi; it uses the same board, the same flipping rules and the same four-disc diagonal start as our game.</p>
+<figure class="shot diagram narrow">
+  <img src="img/solved/perfect-game.svg" width="350" height="350" loading="lazy" alt="A full 8×8 Reversi board at the end of a perfect game. Each disc shows the number of the move that placed it, from 1 on f5 to 60 on h6. Black has 32 discs and White has 32.">
+  <figcaption>The end of the perfect game given in the paper. Each number is the move that placed that disc, starting with Black's 1 on f5 and ending with White's 60 on h6. Replayed through our engine, all 60 moves are legal, nobody has to pass, and the game ends 32–32.</figcaption>
+</figure>
+<p>This line is one perfect game, not the only one. The paper's claim is stronger than "this game was a draw": its software proves that if either player steps off this line at any point, the other side can still hold at least a draw. Expert players had already predicted a draw, as the paper itself points out; the news was the proof, not the result.</p>
+<p>The proof is about the modern starting position with the four centre discs placed diagonally. In the original 19th-century game the players filled the centre squares themselves, so other starts were possible, and the 8×8 proof does not cover those. As you will see below, the one board size where both starts have been worked out, 6×6, gives the same winner either way.</p>
+</section>
+
+<section aria-labelledby="q-weak">
+<h2 id="q-weak">What does "weakly solved" mean, and how is it different from strongly solved?</h2>
+<p>Weakly solved means we know the result of a perfect game from the starting position and have a practical way to reach that result against any defence. It is the middle of three levels that game researchers use, and the paper lays them out the same way.</p>
+<ul>
+  <li><strong>Ultra-weakly solved:</strong> the result from the start is known, but nobody can show you how to play for it.</li>
+  <li><strong>Weakly solved:</strong> the result is known, and there is a strategy for both sides that reaches it from the start with reasonable computing power. Checkers reached this level in 2007. Reversi is here now.</li>
+  <li><strong>Strongly solved:</strong> the result is known for every position that can arise in a game, including the ones that only happen after mistakes.</li>
+</ul>
+<p>The difference matters as soon as someone errs. A weak solution only needs to cover the positions on the way to a draw; once your opponent blunders, the game leaves that map. The paper is plain about this: its program is guaranteed to draw or win, but it does not promise to take full advantage of an opponent's mistake. The author considers a strong solution of 8×8 Reversi out of reach, and suggests a "semi-strong" level in between, a program that always finds the best move, which he lists as future work.</p>
+</section>
+
+<section aria-labelledby="q-who">
+<h2 id="q-who">Who solved Reversi, and how?</h2>
+<p>Hiroki Takizawa of Preferred Networks solved Reversi by splitting the game into about 1.5 billion smaller positions and having a modified version of Edax, an open-source Reversi engine, search every one of them to the end of the game. The paper was first posted on 30 October 2023 and last revised in January 2024; the revision only corrected typos in one figure.</p>
+<p>The work ran in three stages:</p>
+<ol class="principles">
+  <li><strong>Survey.</strong> Every position with 50 empty squares (that is, after ten moves) that still has a legal move was listed, counting mirror images once: 2,958,551 of them. Edax gave each one a quick ten-second estimate.</li>
+  <li><strong>Pick what has to be proved.</strong> Using those estimates, the author chose 2,587 of the positions with the property that, if each one's predicted result held, the starting position had to be a draw.</li>
+  <li><strong>Prove it.</strong> Following those positions deeper produced 1,505,367,525 positions with 36 empty squares, and Edax searched each one exactly to the end of the game. Edax reported about 1.5 × 10<sup>18</sup> positions searched in total. All 2,587 predictions turned out to be right.</li>
+</ol>
+<p>The search used alpha-beta pruning, the standard trick of skipping any move that can't change the answer, and ran on the CPUs of MN-J, the company's in-house supercomputer. Most of the calculations were done in work time set aside by the company's rule that staff may spend 20 percent of their time on their own ideas. To meet the definition of weakly solved, the author also wrote a small program that plays perfectly: it looks up the stored results while more than 36 squares are empty and hands over to Edax after that.</p>
+<p>For scale, the paper puts Reversi at roughly 10<sup>28</sup> possible positions and 10<sup>58</sup> possible games, estimates it takes from earlier research. The modified engine, the scripts and the raw results are all public, so anyone with enough computing time can check them.</p>
+</section>
+
+<section aria-labelledby="q-checked">
+<h2 id="q-checked">Has the proof been peer reviewed?</h2>
+<p>Not as far as the public record shows. The paper is a preprint on arXiv, and when we checked the arXiv record in November 2026 it listed no journal publication. A preprint is a finished paper that its author has made public, but no journal referees have signed off on it.</p>
+<p>That doesn't make the result doubtful so much as unconfirmed by a second party. The author addresses the obvious worry head-on: a hardware fault during such a long computation can't be ruled out entirely, but almost all of it ran on machines with error-correcting memory, and any suspect part can be re-run with the published code. He describes the result as nearly indisputable. Our own check is much smaller: we replayed the perfect game shown above through our engine and confirmed it is legal and ends 32–32. That shows the game record is sound, not that the whole proof is.</p>
+</section>
+
+<section aria-labelledby="q-small">
+<h2 id="q-small">What about smaller boards, like 4×4 and 6×6?</h2>
+<p>On both smaller boards the second player, White, wins with perfect play: 11–3 on 4×4 and 20–16 on 6×6. The 6×6 result is thirty years older than the 8×8 one, and both small boards show that moving first is not automatically an advantage in Reversi.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/solved/board-sizes-stacked.svg" width="350" height="906"><img src="img/solved/board-sizes.svg" width="858" height="366" loading="lazy" alt="Three finished Reversi boards drawn at the same square size. 4×4: White 11, Black 3, two squares empty. 6×6: White 20, Black 16. 8×8: Black 32, White 32."></picture>
+  <figcaption>Perfect games on three board sizes, each from the diagonal start with Black moving first. 4×4: White wins 11–3 with two squares left empty. 6×6: White wins 20–16 (Joel Feinstein's 1993 line). 8×8: a 32–32 draw (Takizawa's 2023 line).</figcaption>
+</figure>
+<p>The 6×6 board was solved by Joel Feinstein in 1993. His notes say the search from the standard start took two weeks of CPU time and about 40 billion positions, using a brute-force alpha-beta search that needed only 70K of memory. The result was reported in the British Othello Federation's newsletter in July 1993, and his page still shows the full game record, which we replayed move by move: White wins 20–16, with one pass by Black near the end.</p>
+<p>Feinstein also solved 6×6 from the older parallel start, with each colour's two discs side by side, which his page calls the Reversi start position. That search took five weeks and about 100 billion positions, and White wins again, 19–17. So on 6×6 at least, the choice of opening layout does not change who wins.</p>
+<p>For 4×4 we could not find an original source, only secondary summaries, so we checked it ourselves. The 4×4 game is small enough to search completely: our program looked at every reachable position, about 64,000 of them, and we repeated the search in the engine our game runs on to make sure the two agree. Perfect play ends with White ahead 11–3 and two squares that neither side can fill. On our board, as here, empty squares at the end count for nobody.</p>
+</section>
+
+<section aria-labelledby="q-casual">
+<h2 id="q-casual">Does it matter that Reversi is solved if you just play for fun?</h2>
+<p>For a normal game, it changes almost nothing. A draw under perfect play describes two flawless opponents; real games are decided by mistakes, and both humans and ordinary programs make plenty of them. Nobody can memorise a 60-move proof that branches every time the opponent deviates.</p>
+<p>It also doesn't mean the computer you play against is perfect. Our AI is not built from the solution: it uses a Monte Carlo tree search that plays out up to 32,000 random games from the current position, for at most about eight seconds, and picks the move that did best. It has no opening book and no exact endgame solver, so it can be beaten, especially to a player who keeps it short of moves and stays away from the squares next to empty corners. Those ideas are in our <a href="./strategy.html">Reversi strategy guide</a>.</p>
+<p>What the result does tell a casual player is that the game is fair. Neither colour has a forced win, so whichever side you take, a loss comes from moves made during the game, not from the colour you were given.</p>
+</section>
+
+<section aria-labelledby="q-first">
+<h2 id="q-first">Does Black have an advantage for moving first?</h2>
+<p>Not with perfect play on 8×8: the proved result is a draw, so going first is worth exactly nothing against a flawless opponent. On the smaller 4×4 and 6×6 boards, moving first is actually a disadvantage, because perfect play leaves White ahead.</p>
+<p>In practice the first move gives Black very little to choose from anyway. Black's four legal opening moves are mirror images of each other, so the game only starts to differ with White's reply; the <a href="./rules.html">rules page</a> shows the starting position and those four moves.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+  <li>Hiroki Takizawa, <a href="https://arxiv.org/abs/2310.19387" rel="noopener">"Othello is Solved", arXiv:2310.19387</a> (preprint, v1 30 October 2023, v3 2 January 2024). The weak solution, the perfect game shown above, the method and every number in the sections on 8×8.</li>
+  <li>The paper's published code and data: <a href="https://github.com/eukaryo/edax-reversi-AVX-v446mod2" rel="noopener">modified Edax</a>, <a href="https://github.com/eukaryo/reversi-scripts" rel="noopener">analysis scripts</a> and <a href="https://doi.org/10.6084/m9.figshare.24420619" rel="noopener">raw results</a>.</li>
+  <li>Joel Feinstein, <a href="https://www.maths.nottingham.ac.uk/plp/pmzjff/Othello/6x6sol.html" rel="noopener">"Perfect play in 6x6 Othello from two alternative starting positions"</a>. Both 6×6 game records, search times and position counts.</li>
+  <li>4×4: our own exhaustive search, from the diagonal start with Black first, counting empty squares for nobody.</li>
+</ul>
+</section>
+
+<section aria-labelledby="more">
+<h2 id="more">More about Reversi</h2>
+<p>If the perfect game has made you curious about the rules behind it, <a href="./rules.html">how to play Reversi</a> walks through every rule with a diagram, including passing and games that end with empty squares. To win more often against people or our AI, read the <a href="./strategy.html">Reversi strategy guide</a>: corners, mobility and endgame parity.</p>
+</section>
+
+<section class="cta" aria-labelledby="play-now">
+<h2 id="play-now">Play Reversi and try for the draw</h2>
+<p>A perfect game of Reversi is a draw; see how close you can get. You play Black against the computer, or pick <em>2 players</em> to play a friend on the same screen. It runs in your browser with nothing to install.</p>
+<p><a class="btn-cta" href="./">Play Reversi against the AI</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <a class="brand" href="./">Reversi</a>
+    <nav aria-label="Site">
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./dmca.html">Copyright / DMCA</a>
+    </nav>
+    <p class="fine">© 2026 Reversi. Game engine: UCThello by Oliver Merkel, MIT License (<a href="./licenses/UCThello-LICENSE.txt">license</a>).</p>
+  </div>
+</footer>
+</body>
+</html>
