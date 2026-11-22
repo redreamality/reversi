@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversi Openings: Named Lines and the Best First Move</title>
+<meta name="description" content="Reversi openings explained: why all four first moves are the same, White's three replies, the Tiger, Rose, Buffalo and other named lines, and which is best.">
+<meta name="target-keyword" content="reversi openings">
+<link rel="canonical" href="https://redreamality.com/reversi/openings.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1d4a37">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reversi">
+<meta property="og:title" content="Reversi Openings: Named Lines and the Best First Move">
+<meta property="og:description" content="The first move, the perpendicular, diagonal and parallel replies, 16 named openings with their moves, and the traps to avoid, each checked on a real board.">
+<meta property="og:url" content="https://redreamality.com/reversi/openings.html">
+<meta property="og:image" content="https://redreamality.com/reversi/img/reversi-midgame.png">
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://redreamality.com/reversi/openings.html#article",
+      "headline": "Reversi Openings: First Moves, Replies and Named Lines",
+      "description": "Reversi openings: why Black's four first moves are equivalent, White's perpendicular, diagonal and parallel replies, 16 named openings from Robert Gatliff's catalogue with their moves, the X-square trap, opening books, and how to practise.",
+      "url": "https://redreamality.com/reversi/openings.html",
+      "mainEntityOfPage": "https://redreamality.com/reversi/openings.html",
+      "image": "https://redreamality.com/reversi/img/reversi-midgame.png",
+      "datePublished": "2026-11-22",
+      "dateModified": "2026-11-22",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "publisher": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "about": {"@id": "https://redreamality.com/reversi/#game"},
+      "citation": [
+        "https://www.ultraboardgames.com/othello/opening-moves.php",
+        "https://samsoft.org.uk/reversi/openings.htm",
+        "https://arxiv.org/abs/2310.19387"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Reversi", "item": "https://redreamality.com/reversi/"},
+        {"@type": "ListItem", "position": 2, "name": "Reversi Openings", "item": "https://redreamality.com/reversi/openings.html"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- faq-jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What are the Reversi openings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Reversi opening is the sequence of moves at the start of a game, roughly the first ten. Openings are grouped into three families by White's first reply, and within each family the well-trodden lines have names. Robert Gatliff's catalogue, reproduced by several English-language guides, gives 99 move sequences under 71 main names, written out once for each of the four first moves."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the best first move in Reversi?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "There is no best first move in Reversi, because all four are the same move. Black can only play d3, c4, f5 or e6, and the position after any of them is the position after any other, turned or flipped. By convention, opening lists write every game as if Black began with f5."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the perpendicular, diagonal and parallel openings?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are White's three possible answers to 1. f5, and they name the three families of Reversi openings. White can play d6 (perpendicular), f6 (diagonal) or f4 (parallel), and nothing else. After f5, Black has a row of three discs on d5, e5 and f5; each reply leaves White with three discs in a line, and the name describes how that line sits against Black's row."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the best Reversi opening?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No Reversi opening has been proved to be the best. What has been proved is that perfect play from the start ends in a draw, and the perfect game published with that proof opens with the Tiger, a perpendicular line. The parallel opening has the weakest reputation for White."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What are the named openings, like the Tiger, Rose and Buffalo?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "They are fixed sequences of opening moves that players have given names, and each one belongs to one of the three families. The Tiger and the Rose are perpendicular openings; the Buffalo, the Cow and the Heath are diagonal ones. The table lists 16 of the best-known Reversi openings, with every move written from f5, and the diagrams below show three of them."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why do some opening lists start with c4 instead of f5?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because it makes no difference: a line that starts with c4 is the same opening as one that starts with f5, seen with the board turned half a turn. Robert Gatliff's catalogue lists each opening from all four first moves, starting with c4, and the samsoft guide uses only the c4 versions; the other lists we read, and the perfect game in the 2023 proof, start from f5. To convert, swap each column letter a↔h, b↔g, c↔f, d↔e and each row number 1↔8, 2↔7, 3↔6, 4↔5."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the X-square opening, and why is it a trap?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The X-square opening is the diagonal line f5 f6 e6 f4 g7, in which Black's fifth move goes to g7, the X-square diagonally next to the empty h8 corner. White can take h8 on the very next move, and a disc in a corner can never be flipped back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is an opening book, and do I need to memorise one?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "An opening book is a stored list of opening positions and the moves that have been worked out for them, which a program looks up instead of calculating. You don't need one to play well: for most players, games are won and lost on corners and mobility, not on memorised lines."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How can I practise Reversi openings here?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Play the moves yourself on our board. Against the computer you play Black, so you make the first move; to follow the table exactly, start with f5, on row 5 just to the right of the four centre discs. The AI then picks its own reply. In 2 players mode you control both colours, so you can play out any line from the table and continue from the position it reaches."
+   }
+  }
+ ]
+}
+</script>
+<!-- /faq-jsonld -->
+<!-- analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4WM6C44V4Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4WM6C44V4Z");window.trackEvent=function(n){gtag("event",n,{site:"reversi"})};</script>
+<!-- /analytics -->
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Reversi home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d4a37"/><circle cx="16" cy="16" r="10" fill="#1b1b1a"/><path d="M16 6a10 10 0 0 1 0 20z" fill="#f6f3ea"/></svg>
+      Reversi
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="./">Play Reversi</a>
+      <a href="./rules.html">Rules</a>
+      <a href="./strategy.html">Strategy</a>
+    </nav>
+  </div>
+</header>
+<main class="page article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Reversi</a> <span aria-hidden="true">›</span> Reversi Openings</nav>
+<h1>Reversi Openings: First Moves, Replies and Named Lines</h1>
+<p class="lead">Reversi openings are the first few moves of a game, and the most common sequences have names. Black's four possible first moves all lead to the same position, so the real choice starts with White's reply: perpendicular, diagonal or parallel. From there, lines such as the Tiger, the Rose and the Buffalo have been catalogued by players for decades.</p>
+<p>This page explains why the first move doesn't matter, what the three replies are, which named Reversi openings are worth knowing and what their moves are, and why one of them is really a trap. The names and moves come from Robert Gatliff's catalogue of openings, listed at the end of the page. Every diagram was produced by playing the moves through the same engine our game runs on, so every position you see is legal.</p>
+<p>Squares are named the way our board labels them: columns a to h from left to right, rows 1 to 8 from top to bottom. The game starts with White on d4 and e5, Black on d5 and e4, and Black moves first.</p>
+
+<section aria-labelledby="q-what">
+<h2 id="q-what">What are the Reversi openings?</h2>
+<p>A Reversi opening is the sequence of moves at the start of a game, roughly the first ten. Openings are grouped into three families by White's first reply, and within each family the well-trodden lines have names. Robert Gatliff's catalogue, reproduced by several English-language guides, gives 99 move sequences under 71 main names, written out once for each of the four first moves.</p>
+<p>Two things make Reversi openings simpler than they look. First, there is really only one first move, as the next section shows. Second, many entries in the catalogue are the same opening written two ways, because after Black's second move in the diagonal family the board is a mirror image of itself, so two different-looking fourth moves give the same position. That is why the diagonal openings appear twice in Gatliff's list.</p>
+<p>The names are a mix of old and new. Gatliff notes that many early openings were named after the pattern the discs make, and that newer ones are usually named after the players who found them or play them often: the Aubrey, for example, is named after Aubrey de Grey, who commonly played it. He also notes that many of the old names are rarely played today.</p>
+</section>
+
+<section aria-labelledby="q-first">
+<h2 id="q-first">What is the best first move in Reversi?</h2>
+<p>There is no best first move in Reversi, because all four are the same move. Black can only play d3, c4, f5 or e6, and the position after any of them is the position after any other, turned or flipped. By convention, opening lists write every game as if Black began with f5.</p>
+<figure class="shot diagram narrow">
+  <img src="img/openings/first-moves.svg" width="350" height="350" loading="lazy" alt="The Reversi starting position: white discs on d4 and e5, black discs on d5 and e4. Black's four legal first moves, d3, c4, f5 and e6, are ringed in gold.">
+  <figcaption>The starting position, with Black's four legal first moves ringed: d3, c4, f5 and e6.</figcaption>
+</figure>
+<p>The reason is symmetry. The starting position looks the same after a half turn of the board and after flipping it across either long diagonal (a1 to h8, or a8 to h1). It does not look the same after a quarter turn, because that would swap the white and black discs. Those three moves of the board carry the four first moves onto one another: the half turn sends c4 to f5 and d3 to e6, and the flip across the a1 to h8 diagonal sends c4 to d3 and f5 to e6. We checked all four in our engine, and each position matches the others under one of those symmetries.</p>
+</section>
+
+<section aria-labelledby="q-families">
+<h2 id="q-families">What are the perpendicular, diagonal and parallel openings?</h2>
+<p>They are White's three possible answers to 1. f5, and they name the three families of Reversi openings. White can play d6 (perpendicular), f6 (diagonal) or f4 (parallel), and nothing else. After f5, Black has a row of three discs on d5, e5 and f5; each reply leaves White with three discs in a line, and the name describes how that line sits against Black's row.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/openings/families-stacked.svg" width="350" height="1130"><img src="img/openings/families.svg" width="1082" height="366" loading="lazy" alt="Three Reversi boards after Black's first move f5 and each of White's replies, with White's three discs shaded. Perpendicular, f5 d6: White on d4, d5 and d6. Diagonal, f5 f6: White on d4, e5 and f6. Parallel, f5 f4: White on d4, e4 and f4."></picture>
+  <figcaption>White's three replies to f5. Perpendicular (d6): White's discs run down the d column, at right angles to Black's row. Diagonal (f6): White's discs run d4, e5, f6. Parallel (f4): White's discs lie along row 4, beside Black's row 5.</figcaption>
+</figure>
+<ul>
+  <li><strong>Perpendicular, 1. f5 d6.</strong> White's discs on d4, d5 and d6 run down the d column at right angles to Black's row, taking d5 from it. It has the most names in the catalogue: 39 of the 71.</li>
+  <li><strong>Diagonal, 1. f5 f6.</strong> White's discs on d4, e5 and f6 form a diagonal. It has 31 names. All but two of its lines continue with Black's e6, and after 1. f5 f6 2. e6 the board is symmetrical across the a1 to h8 diagonal, so White's next move, f4 or d6, is the same move either way.</li>
+  <li><strong>Parallel, 1. f5 f4.</strong> White's discs on d4, e4 and f4 lie side by side with Black's row. The catalogue has a single entry for it and no named continuations.</li>
+</ul>
+</section>
+
+<section aria-labelledby="q-best">
+<h2 id="q-best">What is the best Reversi opening?</h2>
+<p>No Reversi opening has been proved to be the best. What has been proved is that perfect play from the start ends in a draw, and the perfect game published with that proof opens with the Tiger, a perpendicular line. The parallel opening has the weakest reputation for White.</p>
+<p>The proof is Hiroki Takizawa's 2023 weak solution of the 8×8 game. Its perfect game begins 1. f5 d6 2. c3 d3 3. c4, which is the Tiger, then 3… f4 4. f6 f3, which completes the named line COMP'OTH; at move 9 it leaves the catalogue. Every move in that game keeps the draw, so the perpendicular reply d6, played this way, is good enough to hold a draw against perfect play. That tells you the Tiger is sound. It doesn't make the diagonal openings worse, because the paper only follows one line.</p>
+<p>For the parallel opening, the samsoft guide reports that the opening book of the Reversi program WZebra scores the position about six discs better for Black after Black replies e3 (D6 in that guide's notation), and it does not recommend the parallel opening for White. That is a program's estimate, not a proof, but it fits the catalogue, which names no continuations of the parallel opening at all. In practice, as Black you have nothing to choose on move one; as White, answer f5 with d6 or f6.</p>
+<p>For most players the better question is how to play the first ten moves rather than which line to pick. Flip few discs, stay inside the central area, and don't be the first to move to the edges. Those ideas are explained with diagrams in our <a href="./strategy.html">Reversi strategy guide</a>.</p>
+</section>
+
+<section aria-labelledby="q-named">
+<h2 id="q-named">What are the named openings, like the Tiger, Rose and Buffalo?</h2>
+<p>They are fixed sequences of opening moves that players have given names, and each one belongs to one of the three families. The Tiger and the Rose are perpendicular openings; the Buffalo, the Cow and the Heath are diagonal ones. The table lists 16 of the best-known Reversi openings, with every move written from f5, and the diagrams below show three of them.</p>
+<div class="table-wrap">
+<table class="openings">
+  <caption>Named Reversi openings from Robert Gatliff's catalogue, written from Black's f5. Odd-numbered moves are Black's, even-numbered moves are White's.</caption>
+  <thead><tr><th scope="col">Opening</th><th scope="col">Family</th><th scope="col">Moves</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Perpendicular Opening</th><td>perpendicular</td><td>f5 d6</td></tr>
+    <tr><th scope="row">Tiger</th><td>perpendicular</td><td>f5 d6 c3 d3 c4</td></tr>
+    <tr><th scope="row">Aubrey (also Tanaka)</th><td>perpendicular</td><td>f5 d6 c3 d3 c4 b3</td></tr>
+    <tr><th scope="row">Stephenson</th><td>perpendicular</td><td>f5 d6 c3 d3 c4 f4 f6</td></tr>
+    <tr><th scope="row">Cat</th><td>perpendicular</td><td>f5 d6 c4 d3 c5</td></tr>
+    <tr><th scope="row">Italian</th><td>perpendicular</td><td>f5 d6 c4 d3 e6</td></tr>
+    <tr><th scope="row">Horse</th><td>perpendicular</td><td>f5 d6 c5 f4 d3</td></tr>
+    <tr><th scope="row">Rose</th><td>perpendicular</td><td>f5 d6 c5 f4 e3 c6 d3 f6 e6 d7</td></tr>
+    <tr><th scope="row">Diagonal Opening</th><td>diagonal</td><td>f5 f6</td></tr>
+    <tr><th scope="row">Cow</th><td>diagonal</td><td>f5 f6 e6 f4 e3</td></tr>
+    <tr><th scope="row">Chimney</th><td>diagonal</td><td>f5 f6 e6 f4 e3 d6</td></tr>
+    <tr><th scope="row">Buffalo (also Kenichi Variation)</th><td>diagonal</td><td>f5 f6 e6 f4 c3</td></tr>
+    <tr><th scope="row">Heath (also Tobidashi, "jumping out")</th><td>diagonal</td><td>f5 f6 e6 f4 g5</td></tr>
+    <tr><th scope="row">Snake (also Peasant)</th><td>diagonal</td><td>f5 f6 e6 f4 g6</td></tr>
+    <tr><th scope="row">X-square Opening</th><td>diagonal</td><td>f5 f6 e6 f4 g7</td></tr>
+    <tr><th scope="row">Parallel Opening</th><td>parallel</td><td>f5 f4</td></tr>
+  </tbody>
+</table>
+</div>
+<p>Longer openings contain shorter ones: the Aubrey and the Stephenson both start with the five moves of the Tiger, and the Chimney starts with the Cow. Every diagonal line here that continues past e6 can also be played as its mirror image, with White's second move on d6 instead of f4 and each later move reflected across the a1 to h8 diagonal; the full catalogue lists both versions.</p>
+<figure class="shot diagram narrow">
+  <img src="img/openings/tiger.svg" width="350" height="350" loading="lazy" alt="The Reversi board after the Tiger opening, f5 d6 c3 d3 c4. Numbers 1 to 5 on the discs show the move that placed each one: 1 on f5, 2 on d6, 3 on c3, 4 on d3 and 5 on c4.">
+  <figcaption>The Tiger: f5 d6 c3 d3 c4. Each number is the move that placed that disc. White is to move.</figcaption>
+</figure>
+<figure class="shot diagram narrow">
+  <img src="img/openings/buffalo.svg" width="350" height="350" loading="lazy" alt="The Reversi board after the Buffalo opening, f5 f6 e6 f4 c3. Numbers 1 to 5 on the discs show the move that placed each one: 1 on f5, 2 on f6, 3 on e6, 4 on f4 and 5 on c3.">
+  <figcaption>The Buffalo: f5 f6 e6 f4 c3, a diagonal opening. White is to move.</figcaption>
+</figure>
+<figure class="shot diagram narrow">
+  <img src="img/openings/rose.svg" width="350" height="350" loading="lazy" alt="The Reversi board after the Rose opening, ten moves: f5 d6 c5 f4 e3 c6 d3 f6 e6 d7. Numbers 1 to 10 on the discs show the move that placed each one.">
+  <figcaption>The Rose: f5 d6 c5 f4 e3 c6 d3 f6 e6 d7, the longest line in the table. Black is to move.</figcaption>
+</figure>
+</section>
+
+<section aria-labelledby="q-c4">
+<h2 id="q-c4">Why do some opening lists start with c4 instead of f5?</h2>
+<p>Because it makes no difference: a line that starts with c4 is the same opening as one that starts with f5, seen with the board turned half a turn. Robert Gatliff's catalogue lists each opening from all four first moves, starting with c4, and the samsoft guide uses only the c4 versions; the other lists we read, and the perfect game in the 2023 proof, start from f5. To convert, swap each column letter a↔h, b↔g, c↔f, d↔e and each row number 1↔8, 2↔7, 3↔6, 4↔5.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/openings/notation-stacked.svg" width="350" height="748"><img src="img/openings/notation.svg" width="716" height="366" loading="lazy" alt="Two Reversi boards showing the Tiger written two ways. First: c4 e3 f6 e6 f5, with move numbers 1 to 5 on the discs. Second: f5 d6 c3 d3 c4, the same position turned half a turn."></picture>
+  <figcaption>The Tiger as Gatliff writes it, C4e3F6e6F5, and as most lists write it, f5 d6 c3 d3 c4. Turn either board half a turn and you get the other.</figcaption>
+</figure>
+<p>Gatliff's notation has one more convention: Black's moves are in capitals and White's in lower case, so the Tiger reads C4e3F6e6F5. We converted all 99 lines of the catalogue's c4 section this way, and the result matches its own f5 section line for line. Both versions replay legally in our engine.</p>
+</section>
+
+<section aria-labelledby="q-xsquare">
+<h2 id="q-xsquare">What is the X-square opening, and why is it a trap?</h2>
+<p>The X-square opening is the diagonal line f5 f6 e6 f4 g7, in which Black's fifth move goes to g7, the X-square diagonally next to the empty h8 corner. White can take h8 on the very next move, and a disc in a corner can never be flipped back.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/openings/x-square-stacked.svg" width="350" height="748"><img src="img/openings/x-square.svg" width="716" height="366" loading="lazy" alt="Two Reversi boards. First: after f5 f6 e6 f4 g7, Black's disc on the X-square g7 is ringed in red and the empty h8 corner is ringed in gold. Second: White has played h8, and the black discs on g7, f6 and e5 have turned white."></picture>
+  <figcaption>Left: Black has just played g7, next to the empty h8 corner. Right: White takes h8 and flips g7, f6 and e5, the whole diagonal back to White's disc on d4.</figcaption>
+</figure>
+<p>It is in the catalogue under its own name, and it shows early how much the squares next to an empty corner matter. Our <a href="./strategy.html">strategy guide</a> explains X-squares and C-squares, and why the corner is worth more than the discs you flip to get it.</p>
+</section>
+
+<section aria-labelledby="q-book">
+<h2 id="q-book">What is an opening book, and do I need to memorise one?</h2>
+<p>An opening book is a stored list of opening positions and the moves that have been worked out for them, which a program looks up instead of calculating. You don't need one to play well: for most players, games are won and lost on corners and mobility, not on memorised lines.</p>
+<p>A named opening is a label for a position, not a plan. It helps to know the three families, so you recognise where a game is heading, and perhaps one line in each, such as the Tiger for the perpendicular family and the Buffalo or the Cow for the diagonal one. After that, the opening principles take over: make quiet moves that flip one or two discs, keep your discs in the middle, and leave your opponent short of moves. The author of the samsoft guide suspects the same thing: that the main advantage a good opening gains is slightly better mobility than your opponent.</p>
+</section>
+
+<section aria-labelledby="q-practise">
+<h2 id="q-practise">How can I practise Reversi openings here?</h2>
+<p>Play the moves yourself on our board. Against the computer you play Black, so you make the first move; to follow the table exactly, start with f5, on row 5 just to the right of the four centre discs. The AI then picks its own reply. In <em>2 players</em> mode you control both colours, so you can play out any line from the table and continue from the position it reaches.</p>
+<p>The AI doesn't use an opening book. It chooses every move with a Monte Carlo tree search, so it won't follow a named line on purpose, and it may answer f5 with any of the three replies. That makes it a fair test of the principles above: if you can keep the computer short of moves for the first ten turns, you have played a good opening, whatever it is called. Leave <em>Show legal moves</em> switched on in the options to see every square you can play.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<ul class="sources">
+  <li>Robert Gatliff's catalogue of named openings, as reproduced on <a href="https://www.ultraboardgames.com/othello/opening-moves.php" rel="noopener">UltraBoardGames, "Catalog of Opening Moves for Othello"</a>, with Gatliff's notes on the names and notation. All names and moves on this page.</li>
+  <li>Samsoft, <a href="https://samsoft.org.uk/reversi/openings.htm" rel="noopener">"Reversi Openings"</a> (2005), a second copy of the same catalogue, which we checked line by line against the first, and the WZebra score for the parallel opening.</li>
+  <li>Hiroki Takizawa, <a href="https://arxiv.org/abs/2310.19387" rel="noopener">"Othello is Solved", arXiv:2310.19387</a> (preprint). The perfect game whose first moves follow the Tiger; more on our page <a href="./is-reversi-solved.html">Is Reversi solved?</a></li>
+  <li>Symmetry of the start, White's three replies and the X-square line: checked in the engine our game runs on.</li>
+</ul>
+</section>
+
+<section aria-labelledby="more">
+<h2 id="more">More about Reversi</h2>
+<p>New to the game? <a href="./rules.html">How to play Reversi</a> covers every rule with a diagram, from the starting position to passing and ties. Once the opening is over, the <a href="./strategy.html">Reversi strategy guide</a> takes you through corners, mobility, edges and endgame parity.</p>
+</section>
+
+<section class="cta" aria-labelledby="play-now">
+<h2 id="play-now">Try an opening against the AI</h2>
+<p>Open with f5 and see which of the three replies the computer chooses, or switch to <em>2 players</em> and play the Tiger or the Buffalo move by move. It runs in your browser with nothing to install.</p>
+<p><a class="btn-cta" href="./">Play Reversi against the AI</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <a class="brand" href="./">Reversi</a>
+    <nav aria-label="Site">
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./dmca.html">Copyright / DMCA</a>
+    </nav>
+    <p class="fine">© 2026 Reversi. Game engine: UCThello by Oliver Merkel, MIT License (<a href="./licenses/UCThello-LICENSE.txt">license</a>).</p>
+  </div>
+</footer>
+</body>
+</html>

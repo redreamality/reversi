@@ -956,6 +956,49 @@ h3 {
 	display: block;
 }
 
+/* openings page: table of named lines */
+.table-wrap {
+	max-width: 100%;
+	overflow-x: auto;
+	margin: 1rem 0;
+}
+
+table.openings {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.95rem;
+}
+
+table.openings caption {
+	caption-side: bottom;
+	text-align: left;
+	font-size: 0.88rem;
+	color: var(--ink-soft);
+	padding-top: 0.5rem;
+}
+
+table.openings th,
+table.openings td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.4rem 0.6rem 0.4rem 0;
+	border-bottom: 1px solid #d9d4c7;
+}
+
+table.openings thead th {
+	font-size: 0.85rem;
+	color: var(--ink-soft);
+}
+
+table.openings tbody th {
+	font-weight: 600;
+}
+
+table.openings td:last-child {
+	font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+	font-size: 0.9rem;
+}
+
 /* ---------- rules page: printable one-page sheet ---------- */
 .sheet {
 	margin-top: 2.4rem;
