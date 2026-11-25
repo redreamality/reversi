@@ -999,6 +999,62 @@ table.openings td:last-child {
 	font-size: 0.9rem;
 }
 
+/* history page: sourced timeline (three narrow columns; wraps instead of scrolling on phones) */
+table.timeline {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.93rem;
+	table-layout: fixed;
+}
+
+table.timeline caption {
+	caption-side: bottom;
+	text-align: left;
+	font-size: 0.88rem;
+	color: var(--ink-soft);
+	padding-top: 0.5rem;
+}
+
+table.timeline th,
+table.timeline td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.45rem 0.6rem 0.45rem 0;
+	border-bottom: 1px solid #d9d4c7;
+	overflow-wrap: anywhere;
+}
+
+table.timeline thead th {
+	font-size: 0.85rem;
+	color: var(--ink-soft);
+}
+
+table.timeline thead th:first-child {
+	width: 22%;
+}
+
+table.timeline thead th:last-child {
+	width: 28%;
+}
+
+table.timeline tbody th {
+	font-weight: 600;
+}
+
+table.timeline td:last-child {
+	font-size: 0.85rem;
+}
+
+@media (max-width: 480px) {
+	table.timeline {
+		font-size: 0.86rem;
+	}
+
+	table.timeline td:last-child {
+		font-size: 0.8rem;
+	}
+}
+
 /* ---------- rules page: printable one-page sheet ---------- */
 .sheet {
 	margin-top: 2.4rem;
