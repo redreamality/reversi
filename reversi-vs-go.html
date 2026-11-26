@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reversi vs Go: Rules, Board, Scoring and Complexity Compared</title>
+<meta name="description" content="Reversi vs Go: Reversi flips trapped discs on 8×8, Go removes surrounded stones on 19×19. A sourced side-by-side table, plus gomoku, chess and checkers.">
+<meta name="target-keyword" content="reversi vs go">
+<link rel="canonical" href="https://redreamality.com/reversi/reversi-vs-go.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1d4a37">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reversi">
+<meta property="og:title" content="Reversi vs Go: Rules, Board, Scoring and Complexity Compared">
+<meta property="og:description" content="Not the same game: Reversi flips trapped discs, Go captures only by surrounding. Board, scoring, complexity and a diagram of the same position in both games.">
+<meta property="og:url" content="https://redreamality.com/reversi/reversi-vs-go.html">
+<meta property="og:image" content="https://redreamality.com/reversi/img/reversi-midgame.png">
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://redreamality.com/reversi/reversi-vs-go.html#article",
+      "headline": "Reversi vs Go: Two Black-and-White Games, Compared",
+      "description": "How Reversi and Go differ: flipping versus capturing by surrounding, the 8×8 board versus 19×19, how each game ends and is scored, published complexity estimates, whether Reversi came from Go, which to learn first, and a short comparison with gomoku, chess and checkers. Every row of the comparison tables names its source.",
+      "url": "https://redreamality.com/reversi/reversi-vs-go.html",
+      "mainEntityOfPage": "https://redreamality.com/reversi/reversi-vs-go.html",
+      "image": "https://redreamality.com/reversi/img/reversi-midgame.png",
+      "datePublished": "2026-11-26",
+      "dateModified": "2026-11-26",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "publisher": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "about": {"@id": "https://redreamality.com/reversi/#game"},
+      "citation": [
+        "https://www.britgo.org/intro/intro2.html",
+        "https://www.britgo.org/rules/compare",
+        "https://tromp.github.io/go.html",
+        "https://tromp.github.io/go/legal.html",
+        "https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf",
+        "https://arxiv.org/abs/2310.19387",
+        "https://doi.org/10.1126/science.1144079",
+        "https://handbook.fide.com/chapter/E012023"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Reversi", "item": "https://redreamality.com/reversi/"},
+        {"@type": "ListItem", "position": 2, "name": "Reversi vs Go", "item": "https://redreamality.com/reversi/reversi-vs-go.html"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- faq-jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Is Reversi the same as Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Reversi and Go share black and white pieces, a square grid and Black moving first, and that is about all. In Reversi you must trap a line of your opponent's discs on every move and they turn over to your colour; in Go you place stones to surround empty space, and a stone only leaves the board when your opponent has filled every empty point next to it. The boards, the endings and the scoring are different too."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do captures work in Reversi and Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In Reversi, the disc you place turns over every straight line of enemy discs that it traps against another disc of yours, in any of the eight directions, and nothing is ever removed. In Go, trapping a stone between two of yours does nothing: a stone, or a group of stones joined along the lines, is captured and taken off the board only when your stones occupy every empty point next to it, horizontally and vertically. Those empty points are called liberties."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big is the board in Reversi and in Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reversi is played on a board of 8×8 squares, 64 in all, with the discs placed inside the squares. A standard Go board has 19×19 lines, and the stones go on the 361 points where the lines cross. Go is also played on smaller boards: the British Go Association recommends that beginners learn on 9×9 and move up to 13×13 after a few games."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does each game end, and how is it scored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A Reversi game ends when neither player can move, usually because the board is full, and the player with more discs wins; equal counts are a draw. A Go game ends when both players pass one after the other, and the winner is the player with more points: under Japanese and Korean rules you count the empty points you have surrounded plus the stones you have captured (territory scoring), while under Chinese, AGA and several other rules you count your surrounded points plus the points your stones occupy (area scoring)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which is harder, Reversi or Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Go, by a very wide margin, if you measure the size of the game. On the published estimates a 19×19 Go board has more than a hundred and forty orders of magnitude more possible positions than a Reversi board, and Reversi has been solved by computer while 19×19 Go has not."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Was Reversi inspired by Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "We found no reliable record that it was. The oldest documents about Reversi, from England in the 1880s, never mention Go: the 1888 court case over its name describes it as \"a game somewhat analogous to draughts\", and the only older game anyone at the time connected it to was an English game called Annexation."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which should I learn first, Reversi or Go?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "If you want a game you can learn in a few minutes and finish in one sitting, start with Reversi: the whole rule set fits in a paragraph, and an 1886 description of the game expected one to last \"about a quarter of an hour\". If you want a game with more rules to master, try Go, starting on a 9×9 board as the British Go Association recommends for beginners."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How does Reversi compare to Gomoku, Chess and Checkers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Reversi is the only one of these games in which pieces change sides. Gomoku is a race to make five in a row, and its stones never move or get captured; chess and checkers are games of moving pieces and capturing them, won by checkmate in chess and by taking or blocking all of the opponent's pieces in checkers. Of the four, gomoku, checkers and Reversi have been solved by computer; chess has not."
+   }
+  }
+ ]
+}
+</script>
+<!-- /faq-jsonld -->
+<!-- analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4WM6C44V4Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4WM6C44V4Z");window.trackEvent=function(n){gtag("event",n,{site:"reversi"})};</script>
+<!-- /analytics -->
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Reversi home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d4a37"/><circle cx="16" cy="16" r="10" fill="#1b1b1a"/><path d="M16 6a10 10 0 0 1 0 20z" fill="#f6f3ea"/></svg>
+      Reversi
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="./">Play Reversi</a>
+      <a href="./rules.html">Rules</a>
+      <a href="./strategy.html">Strategy</a>
+    </nav>
+  </div>
+</header>
+<main class="page article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Reversi</a> <span aria-hidden="true">›</span> Reversi vs Go</nav>
+<h1>Reversi vs Go: Two Black-and-White Games, Compared</h1>
+<p class="lead">Reversi and Go are different games. Both put black and white pieces on a grid, but in Reversi a move flips every straight line of enemy discs it traps, and no disc ever leaves the board; in Go a stone is captured and removed only when it is completely surrounded. Reversi is played on 8×8 squares and won by having more discs at the end; Go is normally played on 19×19 lines and won on points for the area you control.</p>
+<p>The question of Reversi vs Go comes up because the two look alike from across a room. This page compares them rule by rule, with a diagram of the same five pieces in both games, a side-by-side table in which every row names its source, and a short look at how Reversi compares to gomoku, chess and checkers. Reversi squares are named the way our board labels them: columns a to h from left to right, rows 1 to 8 from top to bottom.</p>
+
+<section aria-labelledby="q-same">
+<h2 id="q-same">Is Reversi the same as Go?</h2>
+<p>No. Reversi and Go share black and white pieces, a square grid and Black moving first, and that is about all. In Reversi you must trap a line of your opponent's discs on every move and they turn over to your colour; in Go you place stones to surround empty space, and a stone only leaves the board when your opponent has filled every empty point next to it. The boards, the endings and the scoring are different too.</p>
+<p>Neither game has dice, cards or hidden information, so both are games of pure skill. Beyond that, they reward different habits: in Reversi, owning many discs in the middle of the game is often a weakness, because every disc you own is one your opponent can flip; in Go, stones that are safely connected stay yours for the rest of the game.</p>
+</section>
+
+<section aria-labelledby="glance">
+<h2 id="glance">Reversi vs Go at a glance</h2>
+<p>Each row lists where the fact comes from. Reversi rules are the ones explained on our <a href="./rules.html">rules page</a>; Go rules come from the British Go Association and the Tromp-Taylor rules; the complexity figures come from the research papers named under <a href="#sources">Sources</a>.</p>
+<div class="table-wrap">
+<table class="compare compare-go">
+<caption>Reversi vs Go, side by side. Every row names its source.</caption>
+<thead><tr><th scope="col"></th><th scope="col">Reversi</th><th scope="col">Go</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><th scope="row">Board</th><td>8×8 squares, 64 in all</td><td>19×19 lines, 361 points; 9×9 and 13×13 for learning and quick games</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">BGA</a></td></tr>
+<tr><th scope="row">Pieces go</th><td>Inside the squares</td><td>On the points where lines cross</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">BGA</a></td></tr>
+<tr><th scope="row">Start</th><td>Four discs in the centre, two each on the diagonals; Black moves first</td><td>Empty board; Black moves first</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">BGA</a></td></tr>
+<tr><th scope="row">A move</th><td>Must trap at least one line of enemy discs</td><td>Almost any empty point; the exceptions are self-capture and the ko rule against endless repetition</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">BGA</a></td></tr>
+<tr><th scope="row">Capture</th><td>Trapped lines flip to your colour; nothing leaves the board</td><td>A group with no empty neighbouring point is removed</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">BGA</a></td></tr>
+<tr><th scope="row">Passing</th><td>Only when you have no legal move</td><td>Allowed on any turn</td><td><a href="./rules.html">Our rules</a>, <a href="https://tromp.github.io/go.html" rel="noopener">Tromp-Taylor</a></td></tr>
+<tr><th scope="row">The end</th><td>Neither player can move, usually with the board full</td><td>Two passes in a row</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">BGA</a></td></tr>
+<tr><th scope="row">Winner</th><td>More discs; equal counts are a draw</td><td>More points, by territory or area scoring; White gets about 7 points of komi</td><td><a href="./rules.html">Our rules</a>, <a href="https://www.britgo.org/rules/compare" rel="noopener">BGA rules comparison</a></td></tr>
+<tr><th scope="row">Positions</th><td>About 10<sup>28</sup> (estimate)</td><td>About 2.1 × 10<sup>170</sup> legal on 19×19 (exact count)</td><td><a href="https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf" rel="noopener">Allis 1994</a>, <a href="https://tromp.github.io/go/legal.html" rel="noopener">Tromp 2016</a></td></tr>
+<tr><th scope="row">Game tree</th><td>About 10<sup>58</sup></td><td>About 10<sup>360</sup></td><td><a href="https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf" rel="noopener">Allis 1994</a></td></tr>
+<tr><th scope="row">Solved?</th><td>Weakly solved in 2023: perfect play is a draw</td><td>19×19 is not solved</td><td><a href="https://arxiv.org/abs/2310.19387" rel="noopener">Takizawa 2023</a>, <a href="https://en.wikipedia.org/wiki/Solved_game" rel="noopener">Wikipedia</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="q-capture">
+<h2 id="q-capture">How do captures work in Reversi and Go?</h2>
+<p>In Reversi, the disc you place turns over every straight line of enemy discs that it traps against another disc of yours, in any of the eight directions, and nothing is ever removed. In Go, trapping a stone between two of yours does nothing: a stone, or a group of stones joined along the lines, is captured and taken off the board only when your stones occupy every empty point next to it, horizontally and vertically. Those empty points are called liberties.</p>
+<p>The two diagrams below show the same five pieces in both games. In Reversi, Black's move on f5 traps the white disc on e5 against Black's d5, so e5 turns black at once. Put the same stones on a Go board and nothing happens: the white stone in the e5 spot is touched by black stones on three sides, but it still has one liberty, marked with a red cross. Only when Black plays on that last point is the white stone captured and removed.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/vsgo/reversi-flip-stacked.svg" width="350" height="748"><img src="img/vsgo/reversi-flip.svg" width="716" height="366" loading="lazy" alt="Two Reversi boards. First: the starting position, White on d4 and e5, Black on d5 and e4, with f5 ringed in gold for Black's move. Second: after Black plays f5 the disc on e5, ringed in gold, has flipped to black, so d5, e5 and f5 are a black row."></picture>
+  <figcaption>Reversi: Black plays f5 and the trapped white disc on e5 flips at once. Every move must flip at least one disc.</figcaption>
+</figure>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/vsgo/go-capture-stacked.svg" width="350" height="748"><img src="img/vsgo/go-capture.svg" width="716" height="366" loading="lazy" alt="Two 9 by 9 Go boards with the same five stones as the Reversi diagram. First: Black has just played the point matching f5, ringed in gold; the white stone between black stones on its left, right and top is still white and still on the board, and its one empty neighbour below is marked with a red cross. Second: Black has played on that point, ringed in gold, and the white stone is gone, its place shown by a dashed red circle."></picture>
+  <figcaption>Go: the same stones. The white stone in the middle has black stones on three sides but one liberty left (×), so it stays. When Black fills that point, it is captured and taken off.</figcaption>
+</figure>
+<p>That is why a Reversi disc can change colour many times in one game while a Go stone never does: it either stays where it was played or is removed. It also changes what a move is for. A Reversi move is always a capture, and the <a href="./rules.html#q-legal">Reversi rules</a> do not let you play anywhere that flips nothing; in Go most moves capture nothing, and you play them to build walls around empty space.</p>
+</section>
+
+<section aria-labelledby="q-board">
+<h2 id="q-board">How big is the board in Reversi and in Go?</h2>
+<p>Reversi is played on a board of 8×8 squares, 64 in all, with the discs placed inside the squares. A standard Go board has 19×19 lines, and the stones go on the 361 points where the lines cross. Go is also played on smaller boards: the British Go Association recommends that beginners learn on 9×9 and move up to 13×13 after a few games.</p>
+<p>The starts differ as well. A Reversi game begins with four discs already in the centre, White on d4 and e5 and Black on d5 and e4, and Black moves first. A Go game begins with an empty board, and Black also moves first. Because every Reversi move adds one disc and the board holds 64, a game can never last more than 60 moves; a Go game has no fixed length.</p>
+</section>
+
+<section aria-labelledby="q-score">
+<h2 id="q-score">How does each game end, and how is it scored?</h2>
+<p>A Reversi game ends when neither player can move, usually because the board is full, and the player with more discs wins; equal counts are a draw. A Go game ends when both players pass one after the other, and the winner is the player with more points: under Japanese and Korean rules you count the empty points you have surrounded plus the stones you have captured (territory scoring), while under Chinese, AGA and several other rules you count your surrounded points plus the points your stones occupy (area scoring).</p>
+<p>The British Go Association notes that the two methods usually give the same result to within one point. Go also gives White extra points, called komi, to make up for moving second; the BGA puts the value of moving first at about 7 points and says tournaments often use 7.5, so that a game cannot end level. Reversi has no such adjustment.</p>
+<p>Passing works differently, too. In Reversi you pass only when no square would trap anything for you, and as soon as you have a legal move again you must play; see the <a href="./rules.html#q-pass">rules on passing</a>. In Go you may pass on any turn, and passing is how a game normally finishes: both players agree there is nothing useful left to play. At the end of a Go game, groups that could not escape capture are agreed to be dead and taken off before counting; in Reversi there is nothing to agree on, because the discs on the board are the score.</p>
+</section>
+
+<section aria-labelledby="q-harder">
+<h2 id="q-harder">Which is harder, Reversi or Go?</h2>
+<p>Go, by a very wide margin, if you measure the size of the game. On the published estimates a 19×19 Go board has more than a hundred and forty orders of magnitude more possible positions than a Reversi board, and Reversi has been solved by computer while 19×19 Go has not.</p>
+<p>The figures come from two sources. In his 1994 doctoral thesis Victor Allis estimated about 10<sup>28</sup> possible Reversi positions and a game tree of about 10<sup>58</sup>, against an upper bound of about 10<sup>172</sup> positions and a game tree of about 10<sup>360</sup> for Go; in 2016 John Tromp counted the legal 19×19 Go positions exactly, at about 2.1 × 10<sup>170</sup>.</p>
+<p>A game-tree figure is a rough guide to how many lines of play a full search would face. Allis got it by raising a typical number of choices per move to the power of a typical game length: 10 choices over 58 moves for Reversi, 250 choices over 150 moves for Go. The difference shows in computer results. Reversi has been <a href="./is-reversi-solved.html">weakly solved</a>: a 2023 computer proof, posted as a preprint, found that perfect play from the standard start is a draw. Nobody has solved 19×19 Go, according to Wikipedia.</p>
+<p>Size is not the same as difficulty for a person. What Reversi does have is fewer rules to learn: no liberties, no ko, and no agreeing which groups are dead.</p>
+</section>
+
+<section aria-labelledby="q-go">
+<h2 id="q-go">Was Reversi inspired by Go?</h2>
+<p>We found no reliable record that it was. The oldest documents about Reversi, from England in the 1880s, never mention Go: the 1888 court case over its name describes it as "a game somewhat analogous to draughts", and the only older game anyone at the time connected it to was an English game called Annexation.</p>
+<p>The black and white pieces are probably why people ask. An 1895 newspaper article, quoted by Wikipedia, called Reversi "something like Go Bang", but Go Bang is a five-in-a-row game related to gomoku, not Go. The full story, with the records we read, is in our <a href="./history.html#q-go">Reversi history</a>.</p>
+</section>
+
+<section aria-labelledby="q-first">
+<h2 id="q-first">Which should I learn first, Reversi or Go?</h2>
+<p>If you want a game you can learn in a few minutes and finish in one sitting, start with Reversi: the whole rule set fits in a paragraph, and an 1886 description of the game expected one to last "about a quarter of an hour". If you want a game with more rules to master, try Go, starting on a 9×9 board as the British Go Association recommends for beginners.</p>
+<p>There is no need to choose. The rules of one don't carry over to the other, so there is no right order to learn them in. You can play Reversi on this site right now, against the computer or with a friend on the same screen, without signing up.</p>
+</section>
+
+<section aria-labelledby="q-others">
+<h2 id="q-others">How does Reversi compare to Gomoku, Chess and Checkers?</h2>
+<p>Reversi is the only one of these games in which pieces change sides. Gomoku is a race to make five in a row, and its stones never move or get captured; chess and checkers are games of moving pieces and capturing them, won by checkmate in chess and by taking or blocking all of the opponent's pieces in checkers. Of the four, gomoku, checkers and Reversi have been solved by computer; chess has not.</p>
+<div class="table-wrap">
+<table class="compare compare-others">
+<caption>Reversi compared with gomoku, chess and checkers. Every row names its source.</caption>
+<thead><tr><th scope="col">Game</th><th scope="col">How you win</th><th scope="col">Solved?</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><th scope="row">Reversi<span class="sub">8×8, discs flip</span></th><td>More discs when neither player can move</td><td>Yes, 2023: a draw</td><td><a href="./rules.html">Our rules</a>, <a href="https://arxiv.org/abs/2310.19387" rel="noopener">Takizawa 2023</a></td></tr>
+<tr><th scope="row">Gomoku<span class="sub">15×15, stones stay put</span></th><td>First to make five in a row</td><td>Yes, 1992: the first player wins</td><td><a href="https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf" rel="noopener">Allis 1994</a></td></tr>
+<tr><th scope="row">Chess<span class="sub">8×8, pieces move</span></th><td>Checkmate the opponent's king</td><td>No</td><td><a href="https://handbook.fide.com/chapter/E012023" rel="noopener">FIDE Laws</a>, <a href="https://en.wikipedia.org/wiki/Solved_game" rel="noopener">Wikipedia</a></td></tr>
+<tr><th scope="row">Checkers<span class="sub">8×8, 12 pieces each</span></th><td>Capture all enemy pieces or leave the opponent no move</td><td>Yes, 2007: a draw</td><td><a href="https://en.wikipedia.org/wiki/English_draughts" rel="noopener">Wikipedia</a>, <a href="https://doi.org/10.1126/science.1144079" rel="noopener">Schaeffer 2007</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>"Solved" means slightly different things here. For gomoku, Allis solved two versions without opening restrictions in 1992 and showed that the first player can force a win: free-style, where six or more in a row also wins, and standard, where only exactly five counts. Checkers was solved in 2007 by Jonathan Schaeffer's team, who showed that perfect play from the standard start is a draw, in a game with about 5 × 10<sup>20</sup> positions. The first player's advantage in gomoku is also why variants such as renju, which Allis calls the professional form, put restrictions on the first player.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<p>Rules and research we read in full:</p>
+<ul class="sources">
+  <li>British Go Association, <a href="https://www.britgo.org/intro/intro2.html" rel="noopener">"An Introduction to Go: How to Play"</a>. Board sizes, the empty start, liberties and capture, self-capture, ko, passing and the end of the game, komi.</li>
+  <li>British Go Association, <a href="https://www.britgo.org/rules/compare" rel="noopener">"Comparison of Some Go Rules"</a>. Territory and area scoring under Japanese, Korean, AGA, Chinese and other rules, and their komi.</li>
+  <li>John Tromp, <a href="https://tromp.github.io/go.html" rel="noopener">"The Logical Rules" of Go (Tromp-Taylor rules)</a>. Passing on any turn, two passes ending the game. We used these rules to check the Go diagram.</li>
+  <li>John Tromp, <a href="https://tromp.github.io/go/legal.html" rel="noopener">"Number of legal Go positions"</a>, the exact count for 19×19 completed on 20 January 2016.</li>
+  <li>L. Victor Allis, <a href="https://project.dke.maastrichtuniversity.nl/games/files/phd/SearchingForSolutions.pdf" rel="noopener"><cite>Searching for Solutions in Games and Artificial Intelligence</cite></a>, PhD thesis, University of Limburg, Maastricht, 1994. Position and game-tree estimates for Reversi (p. 167) and Go (p. 174), the rules of gomoku (pp. 121–123) and its solution in 1992 (p. 164), and how checkers is won (p. 168).</li>
+  <li>Hiroki Takizawa, <a href="https://arxiv.org/abs/2310.19387" rel="noopener">"Othello is Solved", arXiv:2310.19387</a> (preprint, 2023). Perfect play on 8×8 from the standard start is a draw.</li>
+  <li>FIDE, <a href="https://handbook.fide.com/chapter/E012023" rel="noopener">Laws of Chess</a> (2023). The 8×8 board and checkmate.</li>
+  <li>The Chinook project, University of Alberta, <a href="https://web.archive.org/web/20231206200416/http://webdocs.cs.ualberta.ca/~chinook/project/" rel="noopener">project page</a> (archived copy). The 2007 announcement that checkers is solved.</li>
+</ul>
+<p>Read in summary only, or secondary:</p>
+<ul class="sources">
+  <li>Jonathan Schaeffer and others, <a href="https://doi.org/10.1126/science.1144079" rel="noopener">"Checkers Is Solved"</a>, <cite>Science</cite> 317 (2007), pp. 1518–1522. We read the abstract, not the full paper: about 5 × 10<sup>20</sup> positions, and perfect play is a draw.</li>
+  <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/English_draughts" rel="noopener">"English draughts"</a> (read November 2026). The board, 12 pieces each, and the winning conditions of checkers.</li>
+  <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Solved_game" rel="noopener">"Solved game"</a> (read November 2026). That chess and 19×19 Go are not solved.</li>
+</ul>
+<p>Othello is a trademark of its respective owner. It appears on this page only in the title of a source; this site is not connected with the trademark owner.</p>
+</section>
+
+<section aria-labelledby="more">
+<h2 id="more">More about Reversi</h2>
+<p>For every rule of Reversi with a diagram, see <a href="./rules.html">how to play Reversi</a>. To get better at it, start with the <a href="./strategy.html">Reversi strategy guide</a> and the named <a href="./openings.html">Reversi openings</a>. Read how the game was <a href="./is-reversi-solved.html">solved in 2023</a>, and where it came from in the <a href="./history.html">history of Reversi</a>.</p>
+</section>
+
+<section class="cta" aria-labelledby="play-now">
+<h2 id="play-now">Try Reversi now</h2>
+<p>The quickest way to feel the difference between Reversi and Go is to play a game. You play Black against the computer, or pick <em>2 players</em> to play a friend on the same screen. It runs in your browser with nothing to install.</p>
+<p><a class="btn-cta" href="./">Play Reversi against the AI</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <a class="brand" href="./">Reversi</a>
+    <nav aria-label="Site">
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./dmca.html">Copyright / DMCA</a>
+    </nav>
+    <p class="fine">© 2026 Reversi. Game engine: UCThello by Oliver Merkel, MIT License (<a href="./licenses/UCThello-LICENSE.txt">license</a>).</p>
+  </div>
+</footer>
+</body>
+</html>

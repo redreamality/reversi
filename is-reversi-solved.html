@@ -173,7 +173,7 @@
   <li><strong>Prove it.</strong> Following those positions deeper produced 1,505,367,525 positions with 36 empty squares, and Edax searched each one exactly to the end of the game. Edax reported about 1.5 × 10<sup>18</sup> positions searched in total. All 2,587 predictions turned out to be right.</li>
 </ol>
 <p>The search used alpha-beta pruning, the standard trick of skipping any move that can't change the answer, and ran on the CPUs of MN-J, the company's in-house supercomputer. Most of the calculations were done in work time set aside by the company's rule that staff may spend 20 percent of their time on their own ideas. To meet the definition of weakly solved, the author also wrote a small program that plays perfectly: it looks up the stored results while more than 36 squares are empty and hands over to Edax after that.</p>
-<p>For scale, the paper puts Reversi at roughly 10<sup>28</sup> possible positions and 10<sup>58</sup> possible games, estimates it takes from earlier research. The modified engine, the scripts and the raw results are all public, so anyone with enough computing time can check them.</p>
+<p>For scale, the paper puts Reversi at roughly 10<sup>28</sup> possible positions and 10<sup>58</sup> possible games, estimates it takes from earlier research; our <a href="./reversi-vs-go.html">Reversi vs Go</a> comparison sets those numbers beside Go's, which are far larger. The modified engine, the scripts and the raw results are all public, so anyone with enough computing time can check them.</p>
 </section>
 
 <section aria-labelledby="q-checked">

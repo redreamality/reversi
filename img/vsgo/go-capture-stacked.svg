@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 748" width="350" height="748" font-family="system-ui, sans-serif">
+<g transform="translate(0,0)">
+<text x="182" y="14" text-anchor="middle" font-size="14" font-weight="600" fill="#3b3a35">Go: same stones, no capture</text>
+<rect x="16" y="32" width="332" height="332" rx="6" fill="#dcb36a"/>
+<path d="M38 54V342M38 54H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M74 54V342M38 90H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M110 54V342M38 126H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M146 54V342M38 162H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M182 54V342M38 198H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M218 54V342M38 234H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M254 54V342M38 270H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M290 54V342M38 306H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M326 54V342M38 342H326" stroke="#4a3a20" stroke-width="1.2"/>
+<circle cx="110" cy="126" r="3.2" fill="#4a3a20"/>
+<circle cx="254" cy="126" r="3.2" fill="#4a3a20"/>
+<circle cx="182" cy="198" r="3.2" fill="#4a3a20"/>
+<circle cx="110" cy="270" r="3.2" fill="#4a3a20"/>
+<circle cx="254" cy="270" r="3.2" fill="#4a3a20"/>
+<circle cx="182" cy="198" r="16.6" fill="#f6f3ea" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="182" cy="234" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="218" cy="198" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="218" cy="234" r="16.6" fill="#f6f3ea" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="254" cy="234" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="254" cy="234" r="18.6" fill="none" stroke="#e2b04a" stroke-width="3.5"/>
+<path d="M211 263L225 277M225 263L211 277" stroke="#b23a1f" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(0,382)">
+<text x="182" y="14" text-anchor="middle" font-size="14" font-weight="600" fill="#3b3a35">Last liberty filled: removed</text>
+<rect x="16" y="32" width="332" height="332" rx="6" fill="#dcb36a"/>
+<path d="M38 54V342M38 54H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M74 54V342M38 90H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M110 54V342M38 126H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M146 54V342M38 162H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M182 54V342M38 198H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M218 54V342M38 234H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M254 54V342M38 270H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M290 54V342M38 306H326" stroke="#4a3a20" stroke-width="1.2"/>
+<path d="M326 54V342M38 342H326" stroke="#4a3a20" stroke-width="1.2"/>
+<circle cx="110" cy="126" r="3.2" fill="#4a3a20"/>
+<circle cx="254" cy="126" r="3.2" fill="#4a3a20"/>
+<circle cx="182" cy="198" r="3.2" fill="#4a3a20"/>
+<circle cx="110" cy="270" r="3.2" fill="#4a3a20"/>
+<circle cx="254" cy="270" r="3.2" fill="#4a3a20"/>
+<circle cx="182" cy="198" r="16.6" fill="#f6f3ea" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="182" cy="234" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="218" cy="198" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="218" cy="270" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="254" cy="234" r="16.6" fill="#1b1b1a" stroke="#1b1b1a" stroke-width="1"/>
+<circle cx="218" cy="234" r="16.6" fill="none" stroke="#b23a1f" stroke-width="2.5" stroke-dasharray="5 4"/>
+<circle cx="218" cy="270" r="18.6" fill="none" stroke="#e2b04a" stroke-width="3.5"/>
+</g>
+</svg>

@@ -1055,6 +1055,94 @@ table.timeline td:last-child {
 	}
 }
 
+/* reversi-vs-go page: comparison tables (four narrow columns; wrap instead of scrolling on phones) */
+table.compare {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.93rem;
+	table-layout: fixed;
+}
+
+table.compare caption {
+	caption-side: bottom;
+	text-align: left;
+	font-size: 0.88rem;
+	color: var(--ink-soft);
+	padding-top: 0.5rem;
+}
+
+table.compare th,
+table.compare td {
+	text-align: left;
+	vertical-align: top;
+	padding: 0.45rem 0.5rem 0.45rem 0;
+	border-bottom: 1px solid #d9d4c7;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}
+
+table.compare thead th {
+	font-size: 0.85rem;
+	color: var(--ink-soft);
+}
+
+table.compare tbody th {
+	font-weight: 600;
+}
+
+table.compare .sub {
+	display: block;
+	font-weight: 400;
+	font-size: 0.82rem;
+	color: var(--ink-soft);
+}
+
+table.compare td:last-child {
+	font-size: 0.85rem;
+}
+
+table.compare-go thead th:first-child {
+	width: 18%;
+}
+
+table.compare-go thead th:last-child {
+	width: 22%;
+}
+
+table.compare-others thead th:first-child {
+	width: 24%;
+}
+
+table.compare-others thead th:nth-child(3) {
+	width: 22%;
+}
+
+table.compare-others thead th:last-child {
+	width: 24%;
+}
+
+@media (max-width: 480px) {
+	table.compare {
+		font-size: 0.84rem;
+	}
+
+	table.compare td:last-child {
+		font-size: 0.78rem;
+	}
+
+	table.compare tbody th {
+		overflow-wrap: normal;
+	}
+
+	table.compare-go thead th:first-child {
+		width: 23%;
+	}
+
+	table.compare-go thead th:last-child {
+		width: 21%;
+	}
+}
+
 /* ---------- rules page: printable one-page sheet ---------- */
 .sheet {
 	margin-top: 2.4rem;
