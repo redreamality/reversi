@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 310" width="716" height="310" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title>One iteration of Monte Carlo tree search in four steps</title>
+<g transform="translate(0,0)">
+<rect x="0" y="0" width="170" height="310" rx="8" fill="#fbf8f1" stroke="#d9d4c7"/>
+<text x="85" y="24" font-size="14" font-weight="600" fill="#26241f" text-anchor="middle">1. Selection</text>
+<text x="85" y="44" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">Go down the tree, always</text>
+<text x="85" y="60" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">taking the child with the</text>
+<text x="85" y="76" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">best UCB score.</text>
+<g transform="translate(0,96)">
+<line x1="85" y1="0" x2="40" y2="44" stroke="#b4904f" stroke-width="3"/>
+<line x1="85" y1="0" x2="85" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="85" y1="0" x2="130" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="14" y2="88" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="64" y2="88" stroke="#b4904f" stroke-width="3"/>
+<circle cx="85" cy="0" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="40" cy="44" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="85" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="130" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="14" cy="88" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="88" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+</g></g>
+<g transform="translate(182,0)">
+<rect x="0" y="0" width="170" height="310" rx="8" fill="#fbf8f1" stroke="#d9d4c7"/>
+<text x="85" y="24" font-size="14" font-weight="600" fill="#26241f" text-anchor="middle">2. Expansion</text>
+<text x="85" y="44" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">At a node with untried</text>
+<text x="85" y="60" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">moves, try one at random</text>
+<text x="85" y="76" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">and add it to the tree.</text>
+<g transform="translate(0,96)">
+<line x1="85" y1="0" x2="40" y2="44" stroke="#b4904f" stroke-width="3"/>
+<line x1="85" y1="0" x2="85" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="85" y1="0" x2="130" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="14" y2="88" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="64" y2="88" stroke="#b4904f" stroke-width="3"/>
+<line x1="64" y1="88" x2="64" y2="132" stroke="#b4904f" stroke-width="3" stroke-dasharray="4 3"/>
+<circle cx="85" cy="0" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="40" cy="44" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="85" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="130" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="14" cy="88" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="88" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="132" r="9" fill="#b4904f" stroke="#26241f" stroke-width="1.5" stroke-dasharray="3 2"/>
+<text x="80" y="136" font-size="11" font-weight="600" fill="#26241f" text-anchor="start">new</text>
+</g></g>
+<g transform="translate(364,0)">
+<rect x="0" y="0" width="170" height="310" rx="8" fill="#fbf8f1" stroke="#d9d4c7"/>
+<text x="85" y="24" font-size="14" font-weight="600" fill="#26241f" text-anchor="middle">3. Simulation</text>
+<text x="85" y="44" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">From there, play random</text>
+<text x="85" y="60" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">legal moves for both sides</text>
+<text x="85" y="76" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">until the game ends.</text>
+<g transform="translate(0,96)">
+<line x1="85" y1="0" x2="40" y2="44" stroke="#b4904f" stroke-width="3"/>
+<line x1="85" y1="0" x2="85" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="85" y1="0" x2="130" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="14" y2="88" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="64" y2="88" stroke="#b4904f" stroke-width="3"/>
+<line x1="64" y1="88" x2="64" y2="132" stroke="#b4904f" stroke-width="3"/>
+<polyline points="64,132 78,142 66,152 80,162 68,172 82,182" fill="none" stroke="#26241f" stroke-width="1.5" stroke-dasharray="3 3"/>
+<rect x="56" y="184" width="70" height="22" rx="4" fill="#1d4a37"/>
+<text x="91" y="199" font-size="11" font-weight="600" fill="#f6f3ea" text-anchor="middle">game over</text>
+<circle cx="85" cy="0" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="40" cy="44" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="85" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="130" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="14" cy="88" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="88" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="132" r="9" fill="#b4904f" stroke="#26241f" stroke-width="1.5"/>
+</g></g>
+<g transform="translate(546,0)">
+<rect x="0" y="0" width="170" height="310" rx="8" fill="#fbf8f1" stroke="#d9d4c7"/>
+<text x="85" y="24" font-size="14" font-weight="600" fill="#26241f" text-anchor="middle">4. Backpropagation</text>
+<text x="85" y="44" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">Walk back up: +1 visit</text>
+<text x="85" y="60" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">for every node on the path,</text>
+<text x="85" y="76" font-size="12" font-weight="400" fill="#5a554b" text-anchor="middle">plus the win, draw or loss.</text>
+<g transform="translate(0,96)">
+<line x1="85" y1="0" x2="40" y2="44" stroke="#b4904f" stroke-width="3"/>
+<line x1="85" y1="0" x2="85" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="85" y1="0" x2="130" y2="44" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="14" y2="88" stroke="#8a8478" stroke-width="1.5"/>
+<line x1="40" y1="44" x2="64" y2="88" stroke="#b4904f" stroke-width="3"/>
+<line x1="64" y1="88" x2="64" y2="132" stroke="#b4904f" stroke-width="3"/>
+<text x="50" y="136" font-size="11" font-weight="700" fill="#1d4a37" text-anchor="end">+1</text>
+<text x="50" y="92" font-size="11" font-weight="700" fill="#1d4a37" text-anchor="end">+1</text>
+<text x="26" y="48" font-size="11" font-weight="700" fill="#1d4a37" text-anchor="end">+1</text>
+<text x="71" y="4" font-size="11" font-weight="700" fill="#1d4a37" text-anchor="end">+1</text>
+<path d="M86 132V98m-5 7l5-7 5 7" fill="none" stroke="#26241f" stroke-width="1.5"/>
+<circle cx="85" cy="0" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="40" cy="44" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="85" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="130" cy="44" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="14" cy="88" r="9" fill="#f6f3ea" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="88" r="9" fill="#1d4a37" stroke="#1d4a37" stroke-width="2"/>
+<circle cx="64" cy="132" r="9" fill="#b4904f" stroke="#26241f" stroke-width="1.5"/>
+</g></g>
+</svg>

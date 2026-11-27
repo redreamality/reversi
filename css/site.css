@@ -999,6 +999,18 @@ table.openings td:last-child {
 	font-size: 0.9rem;
 }
 
+/* AI page: five engine runs; numbers right-aligned in the body font */
+table.ai-runs td:last-child {
+	font-family: inherit;
+	font-size: inherit;
+}
+
+table.ai-runs td:nth-child(n + 3),
+table.ai-runs thead th:nth-child(n + 3) {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
 /* history page: sourced timeline (three narrow columns; wraps instead of scrolling on phones) */
 table.timeline {
 	width: 100%;

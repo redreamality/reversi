@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How the Reversi AI Algorithm Works: Monte Carlo Tree Search</title>
+<meta name="description" content="The Reversi AI algorithm behind our game: UCT Monte Carlo tree search, up to 32,000 random playouts or 8 seconds a move, then the most-visited move. With code.">
+<meta name="target-keyword" content="reversi ai algorithm">
+<link rel="canonical" href="https://redreamality.com/reversi/how-the-ai-works.html">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1d4a37">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Reversi">
+<meta property="og:title" content="How the Reversi AI Algorithm Works: Monte Carlo Tree Search">
+<meta property="og:description" content="Step by step, with the engine's own code: how our Reversi AI picks a move with UCT Monte Carlo tree search, and why it sometimes plays a different move in the same position.">
+<meta property="og:url" content="https://redreamality.com/reversi/how-the-ai-works.html">
+<meta property="og:image" content="https://redreamality.com/reversi/img/reversi-midgame.png">
+<link rel="stylesheet" href="./css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://redreamality.com/reversi/how-the-ai-works.html#article",
+      "headline": "How the Reversi AI Algorithm Works: Monte Carlo Tree Search, Step by Step",
+      "description": "How the AI on this Reversi site chooses a move: UCT Monte Carlo tree search with up to 32,000 iterations or 8 seconds per move, random playouts to the end of the game, the UCB1 selection formula and the most-visited final move, with no opening book or evaluation function. Every statement points to the engine's source code, and the charts come from real runs of the engine.",
+      "url": "https://redreamality.com/reversi/how-the-ai-works.html",
+      "mainEntityOfPage": "https://redreamality.com/reversi/how-the-ai-works.html",
+      "image": "https://redreamality.com/reversi/img/reversi-midgame.png",
+      "datePublished": "2026-11-27",
+      "dateModified": "2026-11-27",
+      "inLanguage": "en",
+      "author": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "publisher": {"@type": "Organization", "name": "Reversi", "url": "https://redreamality.com/reversi/"},
+      "about": {"@id": "https://redreamality.com/reversi/#game"},
+      "citation": [
+        "https://github.com/OMerkel/UCThello",
+        "https://doi.org/10.1007/11871842_29",
+        "https://doi.org/10.1109/TCIAIG.2012.2186810",
+        "https://skatgame.net/mburo/log.html",
+        "https://github.com/abulmo/edax-reversi",
+        "https://arxiv.org/abs/2310.19387"
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "Reversi", "item": "https://redreamality.com/reversi/"},
+        {"@type": "ListItem", "position": 2, "name": "How the Reversi AI works", "item": "https://redreamality.com/reversi/how-the-ai-works.html"}
+      ]
+    }
+  ]
+}
+</script>
+<!-- faq-jsonld -->
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What algorithm does this Reversi AI use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It uses UCT, short for Upper Confidence Bounds for Trees, the best-known form of Monte Carlo tree search. Instead of judging positions with hand-written rules, it plays thousands of quick random games from the current position and keeps count of which moves led to wins. It stops after 32,000 of those games or 8 seconds, whichever comes first, and then plays the move it tried most often."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is Monte Carlo tree search, step by step?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Monte Carlo tree search builds a tree of possible moves a little at a time by repeating four steps: selection, where it walks down the tree along the most promising moves; expansion, where it adds one new move to the tree; simulation, where it plays the rest of the game at random from there; and backpropagation, where it records the result on every move along the way. Moves that keep winning get explored more, and the most explored move is the one it plays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is UCT, and what is the exploration constant?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "UCT is the rule the search uses to decide which move to look at next. For each move it adds two numbers: the share of simulated games that move has won so far, and a bonus that is large for moves that have been tried only a few times. The exploration constant sets the size of that bonus. In our engine it is fixed at the value used in the original UCB1 formula, which works out to the square root of 2, about 1.41."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it sometimes play a different move in the same position?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because the search is random. The untried move it adds at each step and every move of every simulated game are picked with the browser's random number generator, with no fixed seed, so two searches from the same position almost never play the same games. When two or three moves are about equally good, which one ends up with the most visits can change from one search to the next."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Why does it think longer in some positions?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Because it stops at whichever limit it reaches first, 32,000 iterations or 8 seconds. Early in the game every simulated game has many empty squares to fill, so each iteration takes longer and the AI usually runs into the 8-second limit first. Near the end the simulated games are short, it gets through all 32,000 iterations sooner, and it answers faster."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it use an opening book or an evaluation function?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Our engine has no opening book, no evaluation function and no difficulty levels. All it knows are the rules: which moves are legal, which discs flip and who has more discs when the game ends. Everything else, including which squares are worth having, it has to find out through its random games, from scratch on every move."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is this different from minimax and alpha-beta?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Minimax looks a limited number of moves ahead, assumes each player always picks the move that is best for them, and scores the positions where it stops with an evaluation function, a formula that estimates who is winning. Alpha-beta pruning lets it skip parts of that tree it does not need. Monte Carlo tree search needs no evaluation function: it scores a move by finishing games from it at random, and it spends more of its time on the moves that look best so far."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I read the code?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. The engine is UCThello by Oliver Merkel, released under the MIT License, and the files your browser runs are public: the search is in uct.js and uctnode.js, the rules of the game in board.js and the settings in controller.js. We have not changed the engine; when we compared them on 27 November 2026, these files were identical to the ones in the UCThello project on GitHub."
+   }
+  }
+ ]
+}
+</script>
+<!-- /faq-jsonld -->
+<!-- analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4WM6C44V4Z"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-4WM6C44V4Z");window.trackEvent=function(n){gtag("event",n,{site:"reversi"})};</script>
+<!-- /analytics -->
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="./" aria-label="Reversi home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1d4a37"/><circle cx="16" cy="16" r="10" fill="#1b1b1a"/><path d="M16 6a10 10 0 0 1 0 20z" fill="#f6f3ea"/></svg>
+      Reversi
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="./">Play Reversi</a>
+      <a href="./rules.html">Rules</a>
+      <a href="./strategy.html">Strategy</a>
+    </nav>
+  </div>
+</header>
+<main class="page article">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="./">Reversi</a> <span aria-hidden="true">›</span> How the Reversi AI works</nav>
+<h1>How the Reversi AI Algorithm Works: Monte Carlo Tree Search, Step by Step</h1>
+<p class="lead">The Reversi AI on this site uses UCT, a form of Monte Carlo tree search. For every move it runs up to 32,000 search iterations or 8 seconds, whichever comes first. Each iteration finishes the game with random legal moves for both sides, and when the search stops, the AI plays the move it explored most often. It has no opening book, no evaluation function and no difficulty setting: every move comes from that one search.</p>
+<p>This page walks through the Reversi AI algorithm the way our engine actually runs it. The engine is UCThello by Oliver Merkel, open source under the MIT License, and each statement below names the file and lines of its code that it describes, so you can check it in the same files your browser runs. The two charts use numbers from real runs of that engine, not invented examples.</p>
+
+<section aria-labelledby="q-algorithm">
+<h2 id="q-algorithm">What algorithm does this Reversi AI use?</h2>
+<p>It uses UCT, short for Upper Confidence Bounds for Trees, the best-known form of Monte Carlo tree search. Instead of judging positions with hand-written rules, it plays thousands of quick random games from the current position and keeps count of which moves led to wins. It stops after 32,000 of those games or 8 seconds, whichever comes first, and then plays the move it tried most often.</p>
+<p>Both limits are written into one line of the engine. Each time it is the AI's turn, the game calls the search like this (<a href="./js/engine/controller.js">controller.js</a>, line 50):</p>
+<pre><code>this.uct.getActionInfo(this.board, 32000, 8000, false);</code></pre>
+<p>The 32000 is the most iterations the search may run and the 8000 is its time limit in milliseconds. The search runs in a Web Worker, a background thread of the page, so the board stays responsive while the AI thinks. It only runs when the AI has to move: the AI does not think during your turn, and it starts a fresh search for every move instead of keeping the previous one (<a href="./js/engine/uct/uct.js">uct.js</a>, line 11).</p>
+<p>UCT was introduced in 2006 by Levente Kocsis and Csaba Szepesvári, who took a formula called UCB1 from research on "multi-armed bandit" problems and used it to steer random simulations through a tree of moves. On this site every move the AI makes, from its first reply to the last move of the game, comes from that tree search.</p>
+</section>
+
+<section aria-labelledby="q-mcts">
+<h2 id="q-mcts">What is Monte Carlo tree search, step by step?</h2>
+<p>Monte Carlo tree search builds a tree of possible moves a little at a time by repeating four steps: selection, where it walks down the tree along the most promising moves; expansion, where it adds one new move to the tree; simulation, where it plays the rest of the game at random from there; and backpropagation, where it records the result on every move along the way. Moves that keep winning get explored more, and the most explored move is the one it plays.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/ai/mcts-steps-stacked.svg" width="350" height="632"><img src="img/ai/mcts-steps.svg" width="716" height="310" loading="lazy" alt="Four panels showing one iteration of Monte Carlo tree search on a small tree of moves. 1, Selection: a gold path runs from the root down two levels. 2, Expansion: a new gold node, drawn dashed, is added under the end of the path. 3, Simulation: a dotted zigzag line runs from the new node down to a box marked game over. 4, Backpropagation: each node on the path, from the new one back to the root, is marked plus one, with an arrow pointing up."></picture>
+  <figcaption>One iteration of the search. Our AI repeats it up to 32,000 times for each move.</figcaption>
+</figure>
+<p>Here is what each step does in our engine. All four are in one loop in <a href="./js/engine/uct/uct.js">uct.js</a>, and the tree nodes are defined in <a href="./js/engine/uct/uctnode.js">uctnode.js</a>.</p>
+<ol>
+  <li><strong>Selection</strong> (uct.js, lines 25–28). Start at the current position, the root of the tree. As long as every legal move from a node has already been tried at least once, go down to the move with the highest UCB score, explained in the next section.</li>
+  <li><strong>Expansion</strong> (lines 30–34). When a node still has moves that have never been tried, pick one of them at random, play it and add it to the tree. Each iteration adds exactly one new node.</li>
+  <li><strong>Simulation</strong> (lines 36–43). From the new position, both sides play random legal moves, every legal move equally likely, until neither side can move. There is no depth limit and no scoring of positions along the way: every simulated game is played to its real end.</li>
+  <li><strong>Backpropagation</strong> (lines 45–49). Count the discs. A win counts 1, a draw ½ and a loss 0; the margin does not matter (<a href="./js/engine/board.js">board.js</a>, lines 179–186). Walk back up to the root, adding one visit and the result to every node on the path, each from the point of view of the player who made that move (uctnode.js, lines 41–44).</li>
+</ol>
+<p>When the budget runs out, the AI plays the move at the root with the most visits, not the one with the highest win rate (uct.js, line 55). A 2012 survey of Monte Carlo tree search calls this choice the "robust child". It is a safe pick: a move only collects many visits if it kept looking good as the search looked at it more closely.</p>
+</section>
+
+<section aria-labelledby="q-uct">
+<h2 id="q-uct">What is UCT, and what is the exploration constant?</h2>
+<p>UCT is the rule the search uses to decide which move to look at next. For each move it adds two numbers: the share of simulated games that move has won so far, and a bonus that is large for moves that have been tried only a few times. The exploration constant sets the size of that bonus. In our engine it is fixed at the value used in the original UCB1 formula, which works out to the square root of 2, about 1.41.</p>
+<p>This is the line that computes the score (<a href="./js/engine/uct/uctnode.js">uctnode.js</a>, lines 30–32):</p>
+<pre><code>const uctValue =
+	child.wins / child.visits +
+	Math.sqrt((2 * Math.log(this.visits)) / child.visits);</code></pre>
+<p>In symbols that is <i>w</i>/<i>n</i> + √(2 ln <i>N</i> / <i>n</i>), where <i>w</i> is the wins collected through a move, <i>n</i> is how many times the move has been tried and <i>N</i> is how many times the position it is played from has been visited. It is exactly the UCB1 bound in Kocsis and Szepesvári's 2006 paper. They write the bonus as 2<i>C</i><sub>p</sub>√(ln <i>N</i> / <i>n</i>), so our code corresponds to <i>C</i><sub>p</sub> = 1/√2, the value that the 2012 survey says meets their mathematical guarantee when results lie between 0 and 1. Ours are always 0, ½ or 1.</p>
+<p>The two parts pull in different directions. The win rate favours moves that have done well so far, which is called exploitation. The bonus shrinks each time a move is tried and grows slowly as its siblings are tried, so a move that looks weak still gets another look now and then, which is called exploration. The survey notes that the constant can be raised or lowered to explore more or less. Here it is fixed in the code, and the site has no setting for it.</p>
+</section>
+
+<section aria-labelledby="q-random">
+<h2 id="q-random">Why does it sometimes play a different move in the same position?</h2>
+<p>Because the search is random. The untried move it adds at each step and every move of every simulated game are picked with the browser's random number generator, with no fixed seed, so two searches from the same position almost never play the same games. When two or three moves are about equally good, which one ends up with the most visits can change from one search to the next.</p>
+<p>We ran our engine five times on the position after Black opens with f5, where White has three possible replies (<a href="./openings.html#q-families">d6, f6 and f4</a>). The three moves split the visits closely every time, and the AI played d6 once, f4 once and f6 three times. The chart shows the first run, and the table lists all five.</p>
+<figure class="shot diagram">
+  <picture><source media="(max-width: 640px)" srcset="img/ai/ai-visits-stacked.svg" width="350" height="416"><img src="img/ai/ai-visits.svg" width="716" height="240" loading="lazy" alt="Two bar charts of how many search iterations the AI gave each move. Opening, after Black plays f5, 59 empty squares: d6 7,545 (played), f6 6,858, f4 5,597, from 20,000 iterations in 8.0 seconds. Endgame with 9 squares left, from the 2023 perfect game: h2 27,664 (played), h6 1,214, a8 1,088, g2 956, h7 814, g7 264, from 32,000 iterations in 2.2 seconds."></picture>
+  <figcaption>Visits per move in one run of our AI. In the opening the three replies are close; with nine squares left one move takes almost all the visits.</figcaption>
+</figure>
+<div class="table-wrap">
+<table class="openings ai-runs">
+<caption>Five runs of our engine on the same position, White to move after 1. f5. Iterations stop at the 8-second limit, so their number depends on how busy the computer was.</caption>
+<thead><tr><th scope="col">Run</th><th scope="col">Played</th><th scope="col">d6</th><th scope="col">f6</th><th scope="col">f4</th><th scope="col">Iterations</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>d6</td><td>7,545</td><td>6,858</td><td>5,597</td><td>20,000</td></tr>
+<tr><th scope="row">2</th><td>f4</td><td>5,821</td><td>5,937</td><td>7,942</td><td>19,700</td></tr>
+<tr><th scope="row">3</th><td>f6</td><td>3,670</td><td>4,663</td><td>3,017</td><td>11,350</td></tr>
+<tr><th scope="row">4</th><td>f6</td><td>3,521</td><td>4,763</td><td>3,416</td><td>11,700</td></tr>
+<tr><th scope="row">5</th><td>f6</td><td>4,438</td><td>4,592</td><td>3,170</td><td>12,200</td></tr>
+</tbody>
+</table>
+</div>
+<p>In clear positions the randomness hardly matters. With nine squares left in the 2023 perfect game, h2 took more than 27,000 of the 32,000 iterations in every run, and h2 is also the move played at that point in the published perfect game. That shows the search agreeing with perfect play in one position, not that the AI plays perfectly; for what perfect play means, see <a href="./is-reversi-solved.html">is Reversi solved?</a></p>
+</section>
+
+<section aria-labelledby="q-time">
+<h2 id="q-time">Why does it think longer in some positions?</h2>
+<p>Because it stops at whichever limit it reaches first, 32,000 iterations or 8 seconds. Early in the game every simulated game has many empty squares to fill, so each iteration takes longer and the AI usually runs into the 8-second limit first. Near the end the simulated games are short, it gets through all 32,000 iterations sooner, and it answers faster.</p>
+<p>On the desktop computer we tested with, running the same engine code outside the browser while the machine was busy with other work, the search hit the 8-second limit after 11,350 to 20,000 iterations with 59 empty squares, and after 20,350 to 25,450 with 39. With 19 empty squares it finished all 32,000 iterations in under 5 seconds, and with 9 in a little over 2. Your device may be faster or slower, so the number of iterations you get early in the game will differ, but the 8-second cap is the same everywhere.</p>
+<p>The clock is checked after every block of 50 iterations, so a move can run a few milliseconds past 8 seconds and the count always ends on a multiple of 50 (uct.js, lines 14–21). The search never stops early because one move is clearly best, or because only one move is legal: it always spends its full budget. When the AI has no legal move at all, the page passes for it straight away without searching (<a href="./js/reversi.js">reversi.js</a>, lines 123 and 133–136).</p>
+</section>
+
+<section aria-labelledby="q-book">
+<h2 id="q-book">Does it use an opening book or an evaluation function?</h2>
+<p>No. Our engine has no opening book, no evaluation function and no difficulty levels. All it knows are the rules: which moves are legal, which discs flip and who has more discs when the game ends. Everything else, including which squares are worth having, it has to find out through its random games, from scratch on every move.</p>
+<p>Two things follow from that. Because a simulated game only reports a win, a draw or a loss, the AI is not trying to win by as many discs as possible: a one-disc win and a forty-disc win count the same. And its strength is fixed: the same 32,000 iterations and 8 seconds in every game, with no setting to change them. If you are looking for ways to beat it, our strategy guide has a section on <a href="./strategy.html#q-ai">how to beat the computer here</a>.</p>
+</section>
+
+<section aria-labelledby="q-minimax">
+<h2 id="q-minimax">How is this different from minimax and alpha-beta?</h2>
+<p>Minimax looks a limited number of moves ahead, assumes each player always picks the move that is best for them, and scores the positions where it stops with an evaluation function, a formula that estimates who is winning. Alpha-beta pruning lets it skip parts of that tree it does not need. Monte Carlo tree search needs no evaluation function: it scores a move by finishing games from it at random, and it spends more of its time on the moves that look best so far.</p>
+<p>Well-known Reversi programs have taken the minimax route. Michael Buro's Logistello combined a game-tree search with an evaluation function built from patterns of squares, plus an opening book. Edax lists an accurate midgame evaluation function and an opening book among its main features, and the 2023 computer proof that perfect Reversi is a draw used a modified Edax running alpha-beta search.</p>
+<p>The 2012 survey describes the trade-off. With minimax that stops before the end of the game, the quality of play depends heavily on the evaluation function; Monte Carlo tree search needs no knowledge of the particular game, although adding such knowledge often makes it much stronger. Our engine is the plain version, with nothing added.</p>
+</section>
+
+<section aria-labelledby="q-code">
+<h2 id="q-code">Can I read the code?</h2>
+<p>Yes. The engine is UCThello by Oliver Merkel, released under the MIT License, and the files your browser runs are public: the search is in uct.js and uctnode.js, the rules of the game in board.js and the settings in controller.js. We have not changed the engine; when we compared them on 27 November 2026, these files were identical to the ones in the UCThello project on GitHub.</p>
+<ul>
+  <li><a href="./js/engine/uct/uct.js">uct.js</a>: the search loop with its four steps and the two limits.</li>
+  <li><a href="./js/engine/uct/uctnode.js">uctnode.js</a>: a node of the tree, the UCB score and the choice of the most visited move.</li>
+  <li><a href="./js/engine/board.js">board.js</a>: legal moves, flipping, passing and the win, draw or loss at the end.</li>
+  <li><a href="./js/engine/controller.js">controller.js</a>: where the game hands the AI's turn to the search, with its 32,000 iterations and 8 seconds.</li>
+  <li>The original project: <a href="https://github.com/OMerkel/UCThello" rel="noopener">UCThello on GitHub</a>, and the <a href="./licenses/UCThello-LICENSE.txt">license text</a>.</li>
+</ul>
+<p>The code quoted on this page is copyright Oliver Merkel and used under the MIT License. Line numbers refer to the files as published on this site.</p>
+</section>
+
+<section aria-labelledby="sources">
+<h2 id="sources">Sources</h2>
+<p>Code and papers we read in full:</p>
+<ul class="sources">
+  <li>Oliver Merkel, <a href="https://github.com/OMerkel/UCThello" rel="noopener">UCThello</a>, MIT License. The engine this site runs; every statement about our AI comes from its source files, linked above.</li>
+  <li>Levente Kocsis and Csaba Szepesvári, <a href="https://doi.org/10.1007/11871842_29" rel="noopener">"Bandit Based Monte-Carlo Planning"</a>, in <cite>Machine Learning: ECML 2006</cite>, pp. 282–293. The paper that introduced UCT, and the UCB1 formula our engine uses. We read the <a href="http://ggp.stanford.edu/readings/uct.pdf" rel="noopener">copy at ggp.stanford.edu</a> (PDF).</li>
+  <li>Cameron Browne and others, <a href="https://doi.org/10.1109/TCIAIG.2012.2186810" rel="noopener">"A Survey of Monte Carlo Tree Search Methods"</a>, <cite>IEEE Transactions on Computational Intelligence and AI in Games</cite> 4 (2012), pp. 1–43. The four steps, the choice of the most visited move, the exploration constant, and minimax compared with Monte Carlo tree search. We read the <a href="https://repository.essex.ac.uk/4117/1/MCTS-Survey.pdf" rel="noopener">University of Essex copy</a>.</li>
+  <li>Michael Buro, <a href="https://skatgame.net/mburo/log.html" rel="noopener">Logistello's homepage</a>. The program's evaluation features, search and opening book.</li>
+  <li><a href="https://github.com/abulmo/edax-reversi" rel="noopener">Edax</a>, project README. Its evaluation function and opening book.</li>
+  <li>Hiroki Takizawa, <a href="https://arxiv.org/abs/2310.19387" rel="noopener">"Othello is Solved", arXiv:2310.19387</a> (preprint, 2023). The proof that perfect play is a draw, computed with a modified Edax using alpha-beta search, and the perfect game our endgame position comes from.</li>
+</ul>
+<p>The run counts in the chart and the table come from our own runs of the engine on 27 November 2026, made with a small script that loads the same files and reads each move's visits just before the AI makes its choice.</p>
+<p>Othello is a trademark of its respective owner. It appears on this page only in the title of a source; this site is not connected with the trademark owner.</p>
+</section>
+
+<section aria-labelledby="more">
+<h2 id="more">More about Reversi</h2>
+<p>To get the better of the AI, start with the <a href="./strategy.html">Reversi strategy guide</a> and the named <a href="./openings.html">Reversi openings</a>. For every rule with a diagram, see <a href="./rules.html">how to play Reversi</a>, and to see what a complete computer search of the game found, read how Reversi was <a href="./is-reversi-solved.html">solved in 2023</a>.</p>
+</section>
+
+<section class="cta" aria-labelledby="play-now">
+<h2 id="play-now">Play against the AI</h2>
+<p>Now that you know how it thinks, try it. You play Black and move first; the AI answers as White within about eight seconds. It runs in your browser, with nothing to install and no sign-up.</p>
+<p><a class="btn-cta" href="./">Play Reversi against the AI</a></p>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="inner">
+    <a class="brand" href="./">Reversi</a>
+    <nav aria-label="Site">
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./dmca.html">Copyright / DMCA</a>
+    </nav>
+    <p class="fine">© 2026 Reversi. Game engine: UCThello by Oliver Merkel, MIT License (<a href="./licenses/UCThello-LICENSE.txt">license</a>).</p>
+  </div>
+</footer>
+</body>
+</html>

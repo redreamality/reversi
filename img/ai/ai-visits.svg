@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 716 240" width="716" height="240" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+<title>Visits per candidate move in two positions, from one run of the site's AI</title>
+<g transform="translate(0,0)">
+<text x="0" y="16" font-size="14" font-weight="600" fill="#26241f" text-anchor="start">Opening: after Black plays f5</text>
+<text x="0" y="34" font-size="12" font-weight="400" fill="#5a554b" text-anchor="start">59 empty squares, White to move</text>
+<text x="0" y="66" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">d6</text>
+<rect x="34" y="52" width="214" height="20" rx="3" fill="#1d4a37"/>
+<text x="254" y="66" font-size="12" font-weight="700" fill="#26241f" text-anchor="start">7,545  played</text>
+<text x="0" y="94" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">f6</text>
+<rect x="34" y="80" width="195" height="20" rx="3" fill="#9cbcac"/>
+<text x="235" y="94" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">6,858</text>
+<text x="0" y="122" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">f4</text>
+<rect x="34" y="108" width="159" height="20" rx="3" fill="#9cbcac"/>
+<text x="199" y="122" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">5,597</text>
+<text x="0" y="148" font-size="12" font-weight="400" fill="#5a554b" text-anchor="start">20,000 iterations in 8.0 s</text>
+</g>
+<g transform="translate(376,0)">
+<text x="0" y="16" font-size="14" font-weight="600" fill="#26241f" text-anchor="start">Endgame: 9 squares left</text>
+<text x="0" y="34" font-size="12" font-weight="400" fill="#5a554b" text-anchor="start">From the 2023 perfect game, White to move</text>
+<text x="0" y="66" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">h2</text>
+<rect x="34" y="52" width="214" height="20" rx="3" fill="#1d4a37"/>
+<text x="254" y="66" font-size="12" font-weight="700" fill="#26241f" text-anchor="start">27,664  played</text>
+<text x="0" y="94" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">h6</text>
+<rect x="34" y="80" width="9" height="20" rx="3" fill="#9cbcac"/>
+<text x="49" y="94" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">1,214</text>
+<text x="0" y="122" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">a8</text>
+<rect x="34" y="108" width="8" height="20" rx="3" fill="#9cbcac"/>
+<text x="48" y="122" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">1,088</text>
+<text x="0" y="150" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">g2</text>
+<rect x="34" y="136" width="7" height="20" rx="3" fill="#9cbcac"/>
+<text x="47" y="150" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">956</text>
+<text x="0" y="178" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">h7</text>
+<rect x="34" y="164" width="6" height="20" rx="3" fill="#9cbcac"/>
+<text x="46" y="178" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">814</text>
+<text x="0" y="206" font-size="13" font-weight="600" fill="#26241f" text-anchor="start">g7</text>
+<rect x="34" y="192" width="2" height="20" rx="3" fill="#9cbcac"/>
+<text x="42" y="206" font-size="12" font-weight="400" fill="#26241f" text-anchor="start">264</text>
+<text x="0" y="232" font-size="12" font-weight="400" fill="#5a554b" text-anchor="start">32,000 iterations in 2.2 s</text>
+</g>
+</svg>
